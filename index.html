@@ -1268,10 +1268,6 @@
           })
           .filter(Boolean);
 
-        const selectedFund = state.funds.find((f) => f.id === state.selectedId);
-        document.getElementById('chartSubtitle').textContent =
-          `開始日=100 / 選択: ${selectedFund ? selectedFund.shortName : '—'}`;
-
         if (seriesList.length === 0) {
           svg.innerHTML = '<text x="320" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">比較銘柄を選択してください</text>';
           legend.innerHTML = '';
