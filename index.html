@@ -1,3 +1,14 @@
+
+
+
+
+とましゅろしつき
+
+
+index
+
+エクスポート
+
 <!DOCTYPE html>
 <html lang="ja" class="dark">
 <head>
@@ -1207,7 +1218,7 @@
           else if (state.rangeKey === '3Y') startIdx = Math.max(0, dates.length - 750);
           else if (state.rangeKey === 'YTD') {
             const idx = dates.findIndex((d) => String(d).startsWith(`${yearPrefix}-`));
-            startIdx = idx >= 0 ? idx : 0;
+            startIdx = idx > 0 ? idx - 1 : (idx >= 0 ? idx : 0);
           }
 
           const pairs = [];
@@ -1342,7 +1353,6 @@
             </div>
           `;
         }).join('');
-      }
 
       function renderAll() {
         const stats = computeStats();
