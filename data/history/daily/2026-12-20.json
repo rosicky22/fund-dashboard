@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-20T06:54:08.529781+00:00",
-  "updated_at_jst": "2026-12-20T15:54:08.529781+09:00",
+  "generated_at_utc": "2026-12-20T12:43:11.178468+00:00",
+  "updated_at_jst": "2026-12-20T21:43:11.178468+09:00",
   "base_currency": "JPY",
   "fx": {
     "pair": "USD/JPY",
@@ -9,19 +9,24 @@
     "change_1d_pct": null,
     "as_of": "2026-12-18",
     "source": "frankfurter",
-    "fetched_at_utc": "2026-12-20T06:54:37.882895+00:00",
+    "fetched_at_utc": "2026-12-20T12:45:43.468385+00:00",
     "stale": false
   },
   "run_meta": {
     "run_status": "warn",
     "gemini_status": "ok",
-    "resolved_count": 15,
+    "resolved_count": 13,
     "total_count": 15,
-    "missing_ids": [],
+    "missing_ids": [
+      "IFREE_FANG_PLUS_TR",
+      "EMAXIS_SLIM_ACWI_TR"
+    ],
     "fx_source": "frankfurter",
     "fx_stale": false,
     "warnings": [
       "MUFG API failed for EMAXIS_NIKKEI_SEMI_TR: HTTP Error 403: Forbidden",
+      "CSV failed for IFREE_FANG_PLUS_TR (04311181): <urlopen error timed out>",
+      "CSV failed for EMAXIS_SLIM_ACWI_TR (0331418A): <urlopen error timed out>",
       "MUFG API failed for EMAXIS_SLIM_ACWI_TR: HTTP Error 403: Forbidden",
       "MUFG API failed for EMAXIS_SLIM_TOPIX: HTTP Error 403: Forbidden",
       "MUFG API failed for EMAXIS_SLIM_SP500: HTTP Error 403: Forbidden",
@@ -30,14 +35,14 @@
     "errors": []
   },
   "ai_summary": {
-    "entertain": "半導体関連が1Dで急騰し1Wでも好調ですが、1M・YTDでは国内高配当やオルカンなど本体の堅実な積立がポートフォリオ全体の下支えとして機能しています。",
-    "cool": "半導体3銘柄の1W・YTDの大きな伸びに対し、本体の主力であるオルカンや国内高配当は1Mでの短期的なマイナスをYTDの安定したプラスで補完しており、期間ねじれを活かしたリスク分散が確認できます。"
+    "entertain": "半導体関連が1Dで急騰し、ニッセイSOXの1Wが15.56%と強力。本体の主力であるオルカンや日本株を押し上げる原動力として、期間ねじれを活かした爆発力が光る展開です！",
+    "cool": "半導体セクターの1Dおよび1Wの上昇幅が突出しており、YTDでもニッセイSOXの45.52%をはじめ高いリターンを記録。本体のコア資産を補完する代替・衛星候補として強烈な存在感を示しています。"
   },
   "instruments": {
     "NOMURA_GLOBAL_SEMI_TR": {
       "id": "NOMURA_GLOBAL_SEMI_TR",
       "name": "野村世界業種別投資シリーズ（世界半導体株投資）",
-      "weight_pct": 10,
+      "weight_pct": 7,
       "watchlist_only": false,
       "fx_mode": "proxy_usd",
       "base_date": "2026-12-18",
@@ -49,7 +54,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "1Dが7.66%と急伸。1Mの3.09%に対し1Wが10.52%と短期の加熱感あり。"
+      "mood_comment": "1Dの7.66%高が光る。1Mは3.09%に留まり期間ねじれが強い。"
     },
     "EMAXIS_NIKKEI_SEMI_TR": {
       "id": "EMAXIS_NIKKEI_SEMI_TR",
@@ -66,7 +71,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "YTD34.58%に対し1Dは0.2%と小動き。1Mは5.29%で安定成長。"
+      "mood_comment": "YTD34.58%と高水準だが1Dは0.2%と落ち着いた値動き。"
     },
     "NISSAY_SOX_TR": {
       "id": "NISSAY_SOX_TR",
@@ -83,7 +88,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "YTD45.52%と最強の伸び。1W15.56%の急加速が目立つ。"
+      "mood_comment": "1W15.56%・YTD45.52%と圧倒的。本体の代替として抜群の勢い。"
     },
     "BIGDATA_EM_SMALL_TR": {
       "id": "BIGDATA_EM_SMALL_TR",
@@ -100,24 +105,24 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "YTD3.45%だが1W・1Mは共に-1.68%と期間ねじれが逆行。"
+      "mood_comment": "1Wと1Mが同率の-1.68%。YTDは3.45%で低調に推移。"
     },
     "IFREE_FANG_PLUS_TR": {
       "id": "IFREE_FANG_PLUS_TR",
       "name": "ｉＦｒｅｅＮＥＸＴ ＦＡＮＧ＋インデックス",
-      "weight_pct": 5,
+      "weight_pct": 10,
       "watchlist_only": false,
       "fx_mode": "direct",
-      "base_date": "2026-12-18",
-      "nav_jpy": 94111.0,
-      "return_1d_pct": 4.53,
-      "return_1w_pct": 6.63,
-      "return_1m_pct": 5.16,
-      "return_ytd_pct": 11.52,
-      "source": "wealthadvisor_csv",
-      "status": "ok",
+      "base_date": null,
+      "nav_jpy": null,
+      "return_1d_pct": null,
+      "return_1w_pct": null,
+      "return_1m_pct": null,
+      "return_ytd_pct": null,
+      "source": null,
+      "status": "missing",
       "fx_impact_pct": null,
-      "mood_comment": "1Wが6.63%、YTDが11.52%。1Dの4.53%で勢いを回復。"
+      "mood_comment": "データ未達のため本体との比較や期間ねじれの評価は保留。"
     },
     "NZAM_BETA_SP500_TR": {
       "id": "NZAM_BETA_SP500_TR",
@@ -134,12 +139,12 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "1Mが-0.81%の一方でYTDは8.2%。本体のS&P500代替として遜色なし。"
+      "mood_comment": "1Mの-0.81%に対し1Wは2.0%と直近でプラス転換。"
     },
     "NISSAY_US_MEGA10_TR": {
       "id": "NISSAY_US_MEGA10_TR",
       "name": "ニッセイ・Ｓ米国グロース株式メガ１０インデックスファンド＜購入・換金手数料なし＞",
-      "weight_pct": 5,
+      "weight_pct": 3,
       "watchlist_only": false,
       "fx_mode": "direct",
       "base_date": "2026-12-18",
@@ -151,7 +156,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "1D3.81%、1W5.6%と直近が好調。YTD6.62%で堅調維持。"
+      "mood_comment": "1Dが3.81%高で1Wの5.6%へ好調に連動している。"
     },
     "ONE_JP_DIV_SELECT_TR": {
       "id": "ONE_JP_DIV_SELECT_TR",
@@ -168,7 +173,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "YTD12.78%と国内本体の主軸。1M0.98%で値動きが安定。"
+      "mood_comment": "YTD12.78%に対し1Wは1.84%と安定した配当妙味を発揮。"
     },
     "SMT_JP_DIV_ARISTOCRATS_TR": {
       "id": "SMT_JP_DIV_ARISTOCRATS_TR",
@@ -185,7 +190,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "1Mが0.02%と横ばいも、YTD10.13%で高配当の役割を果たす。"
+      "mood_comment": "1Mが0.02%と横ばい。1Wの0.19%と共に穏やかな推移。"
     },
     "RAKUTEN_VTI_TR": {
       "id": "RAKUTEN_VTI_TR",
@@ -202,7 +207,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "1M-0.48%の短期調整と、YTD8.69%の長期上昇のギャップに注目。"
+      "mood_comment": "1Mは-0.48%だが1Dは2.69%高と短期の戻りが早い。"
     },
     "EMAXIS_SLIM_ACWI_TR": {
       "id": "EMAXIS_SLIM_ACWI_TR",
@@ -210,16 +215,16 @@
       "weight_pct": 20,
       "watchlist_only": false,
       "fx_mode": "proxy_usd",
-      "base_date": "2026-12-18",
-      "nav_jpy": 36039.0,
-      "return_1d_pct": 2.14,
-      "return_1w_pct": 0.76,
-      "return_1m_pct": -1.1,
-      "return_ytd_pct": 8.01,
-      "source": "wealthadvisor_csv",
-      "status": "ok",
+      "base_date": null,
+      "nav_jpy": null,
+      "return_1d_pct": null,
+      "return_1w_pct": null,
+      "return_1m_pct": null,
+      "return_ytd_pct": null,
+      "source": null,
+      "status": "missing",
       "fx_impact_pct": null,
-      "mood_comment": "本体の20%を占め、1M-1.1%をYTD8.01%がしっかり支える。"
+      "mood_comment": "主要構成比率を持つがデータ未達のため詳細評価はなし。"
     },
     "NISSAY_NIKKEI_NL": {
       "id": "NISSAY_NIKKEI_NL",
@@ -236,7 +241,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "本体の日経平均系と比較し、YTD21.82%と優れた代替ポテンシャル。"
+      "mood_comment": "本体の日本株を凌ぐYTD21.82%を記録し力強い代替候補に。"
     },
     "EMAXIS_SLIM_TOPIX": {
       "id": "EMAXIS_SLIM_TOPIX",
@@ -253,7 +258,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "TOPIX本体の比較対象として1M0.52%、YTD15.03%の堅実な推移。"
+      "mood_comment": "1M0.52%から1D0.74%へと短期的な加速が見られる。"
     },
     "EMAXIS_SLIM_SP500": {
       "id": "EMAXIS_SLIM_SP500",
@@ -270,7 +275,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "S&P500本体とほぼ同等の値動き。1M-0.8%とYTD8.4%の整合性。"
+      "mood_comment": "1Mの-0.8%から1W2.0%へのねじれを経て1Dは2.72%高。"
     },
     "EMAXIS_SLIM_EM": {
       "id": "EMAXIS_SLIM_EM",
@@ -287,7 +292,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": null,
-      "mood_comment": "新興国枠としてBIGDATAと異なり1W-1.71%、YTD8.88%の落ち着いた動き。"
+      "mood_comment": "1W-1.71%と軟調だがYTDは8.88%で新興国枠の代替候補。"
     }
   }
 }
