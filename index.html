@@ -978,8 +978,6 @@
         fxDeltaEl.textContent = state.fxDelta;
         fxDeltaEl.className = state.fxDeltaClass;
 
-        document.getElementById('headerSubtitleCount').textContent =
-          `${stats.totalCount}銘柄（本体${stats.portfolioCount}・監視${stats.watchCount}／合計100%）／保有割合・為替寄与・欠損（未取得）ハンドリング対応`;
         document.getElementById('tableCountLabel').textContent =
           `騰落率ヒートマップ＆保有寄与一覧（${stats.totalCount}銘柄：本体${stats.portfolioCount}＋監視${stats.watchCount}）`;
 
