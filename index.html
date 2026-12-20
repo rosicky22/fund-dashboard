@@ -1320,13 +1320,28 @@
 
         svg.innerHTML = gridSvg + linesSvg + xLabelsSvg;
 
-        legend.innerHTML = seriesList.map((s) => `
-          <span class="inline-flex items-center gap-1.5 text-slate-300">
-            <span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>
-            <span>${s.fund.shortName} (${isWatchlistFund(s.fund) ? '監視' : `${Number(s.fund.weight).toFixed(0)}%`})</span>
-          </span>
-        `).join('');
-      }
+        const fmtDiff = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
+
+        legend.innerHTML = seriesList.map((s) => {
+          const maxPct = Math.max(...s.values) - 100;
+          const minPct = Math.min(...s.values) - 100;
+          const latestPct = s.values[s.values.length - 1] - 100;
+          const weightText = isWatchlistFund(s.fund) ? '監視' : `${Number(s.fund.weight).toFixed(0)}%`;
+
+          return `
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 py-1 border-b border-surface-800/70 last:border-b-0">
+              <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                <span>${s.fund.shortName} (${weightText})</span>
+              </span>
+              <span class="font-mono text-[11px] tabular-nums text-slate-300">
+                最新 <span class="${latestPct >= 0 ? 'text-sky-300' : 'text-amber-300'} font-semibold">${fmtDiff(latestPct)}</span> /
+                高 <span class="text-emerald-400">${fmtDiff(maxPct)}</span> /
+                安 <span class="text-rose-400">${fmtDiff(minPct)}</span>
+              </span>
+            </div>
+          `;
+        }).join('');
 
       function renderAll() {
         const stats = computeStats();
