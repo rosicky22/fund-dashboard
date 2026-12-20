@@ -1,0 +1,145 @@
+{
+  "base_currency": "JPY",
+  "update_schedule_jst": "08:00",
+  "return_policy": "TR_preferred",
+  "instruments": [
+    {
+      "id": "NOMURA_GLOBAL_SEMI_TR",
+      "name": "野村世界業種別投資シリーズ（世界半導体株投資）",
+      "weight_pct": 10,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "proxy_usd",
+      "mood_proxy": { "symbol": "SMH", "label": "SMH（米国半導体ETF）" }
+    },
+    {
+      "id": "EMAXIS_NIKKEI_SEMI_TR",
+      "name": "ｅＭＡＸＩＳ 日経半導体株インデックス",
+      "weight_pct": 10,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": null,
+      "fx_mode": "none",
+      "mood_proxy": { "symbol": "200A.T", "label": "200A（日経半導体ETF）" }
+    },
+    {
+      "id": "NISSAY_SOX_TR",
+      "name": "ニッセイＳＯＸ指数インデックスファンド（米国半導体株）＜購入・換金手数料なし＞",
+      "weight_pct": 10,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "direct",
+      "mood_proxy": { "symbol": "SOXX", "label": "SOXX（SOX連動ETF）" }
+    },
+    {
+      "id": "BIGDATA_EM_SMALL_TR",
+      "name": "ビッグデータ新興国小型株ファンド（１年決算型）",
+      "weight_pct": 5,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "proxy_usd",
+      "mood_proxy": { "symbol": "EEMS", "label": "EEMS（新興国小型株ETF・参考）" }
+    },
+    {
+      "id": "IFREE_FANG_PLUS_TR",
+      "name": "ｉＦｒｅｅＮＥＸＴ ＦＡＮＧ＋インデックス",
+      "weight_pct": 5,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "direct",
+      "mood_proxy": { "symbol": "316A.T", "label": "316A（FANG+連動ETF）" }
+    },
+    {
+      "id": "NZAM_BETA_SP500_TR",
+      "name": "ＮＺＡＭ・ベータ Ｓ＆Ｐ５００",
+      "weight_pct": 5,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "direct",
+      "mood_proxy": { "symbol": "SPY", "label": "SPY（S&P500 ETF）" }
+    },
+    {
+      "id": "NISSAY_US_MEGA10_TR",
+      "name": "ニッセイ・Ｓ米国グロース株式メガ１０インデックスファンド＜購入・換金手数料なし＞",
+      "weight_pct": 5,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "direct",
+      "mood_proxy": { "symbol": "MGK", "label": "MGK（米国大型グロースETF・参考）" }
+    },
+    {
+      "id": "ONE_JP_DIV_SELECT_TR",
+      "name": "Ｏｎｅ高配当利回り厳選ジャパン",
+      "weight_pct": 20,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": null,
+      "fx_mode": "none",
+      "mood_proxy": { "symbol": "1489.T", "label": "1489（日経高配当ETF・参考）" }
+    },
+    {
+      "id": "SMT_JP_DIV_ARISTOCRATS_TR",
+      "name": "ＳＭＴ 日本株配当貴族インデックス・オープン",
+      "weight_pct": 5,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": null,
+      "fx_mode": "none",
+      "mood_proxy": { "symbol": "1489.T", "label": "1489（日本高配当ETF・参考）" }
+    },
+    {
+      "id": "RAKUTEN_VTI_TR",
+      "name": "楽天・全米株式インデックス・ファンド",
+      "weight_pct": 5,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "direct",
+      "mood_proxy": { "symbol": "VTI", "label": "VTI（全米株式ETF）" }
+    },
+    {
+      "id": "EMAXIS_SLIM_ACWI_TR",
+      "name": "ｅＭＡＸＩＳ Ｓｌｉｍ 全世界株式（オール・カントリー）",
+      "weight_pct": 20,
+      "type": "MUTUAL_FUND",
+      "return_type": "TR",
+      "fx_pair": "USDJPY",
+      "fx_mode": "proxy_usd",
+      "mood_proxy": { "symbol": "ACWI", "label": "ACWI（全世界株ETF）" }
+    },
+    {
+      "id": "NISSAY_NIKKEI_NL",
+      "name": "ニッセイ日経平均インデックスファンド（購入・換金手数料なし）",
+      "weight_pct": 0,
+      "watchlist_only": true,
+      "mood_proxy": { "symbol": "2931316B", "label": "ウォッチ枠" }
+    },
+    {
+      "id": "EMAXIS_SLIM_TOPIX",
+      "name": "ｅＭＡＸＩＳ Ｓｌｉｍ 国内株式（ＴＯＰＩＸ）",
+      "weight_pct": 0,
+      "watchlist_only": true,
+      "mood_proxy": { "symbol": "03317172", "label": "ウォッチ枠" }
+    },
+    {
+      "id": "EMAXIS_SLIM_SP500",
+      "name": "ｅＭＡＸＩＳ Ｓｌｉｍ 米国株式（Ｓ＆Ｐ５００）",
+      "weight_pct": 0,
+      "watchlist_only": true,
+      "mood_proxy": { "symbol": "03311187", "label": "ウォッチ枠" }
+    },
+    {
+      "id": "EMAXIS_SLIM_EM",
+      "name": "ｅＭＡＸＩＳ Ｓｌｉｍ 新興国株式インデックス",
+      "weight_pct": 0,
+      "watchlist_only": true,
+      "mood_proxy": { "symbol": "0331C177", "label": "ウォッチ枠" }
+    }
+  ]
+}
