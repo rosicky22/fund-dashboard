@@ -6,7 +6,7 @@
     {
       "id": "NOMURA_GLOBAL_SEMI_TR",
       "name": "野村世界業種別投資シリーズ（世界半導体株投資）",
-      "weight_pct": 10,
+      "weight_pct": 7,
       "type": "MUTUAL_FUND",
       "return_type": "TR",
       "fx_pair": "USDJPY",
@@ -46,7 +46,7 @@
     {
       "id": "IFREE_FANG_PLUS_TR",
       "name": "ｉＦｒｅｅＮＥＸＴ ＦＡＮＧ＋インデックス",
-      "weight_pct": 5,
+      "weight_pct": 10,
       "type": "MUTUAL_FUND",
       "return_type": "TR",
       "fx_pair": "USDJPY",
@@ -66,7 +66,7 @@
     {
       "id": "NISSAY_US_MEGA10_TR",
       "name": "ニッセイ・Ｓ米国グロース株式メガ１０インデックスファンド＜購入・換金手数料なし＞",
-      "weight_pct": 5,
+      "weight_pct": 3,
       "type": "MUTUAL_FUND",
       "return_type": "TR",
       "fx_pair": "USDJPY",
