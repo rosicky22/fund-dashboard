@@ -1,14 +1,3 @@
-
-
-
-
-とましゅろしつき
-
-
-index_composite
-
-エクスポート
-
 <!DOCTYPE html>
 <html lang="ja" class="dark">
 <head>
@@ -313,337 +302,41 @@ index_composite
   </div>
 
   <script>
-    (function () {
+    (() => {
       'use strict';
 
-      // 11銘柄（合計100%）の初期サンプルデータ（保有割合は基本ラベル表記・変更時はここまたはJSONを編集）
-      const INITIAL_FUNDS = [
-        {
-          id: 'NISSAY_SOX_TR',
-          name: 'ニッセイＳＯＸ指数インデックスファンド（米国半導体株）＜購入・換金手数料なし＞',
-          shortName: 'ニッセイ SOX',
-          weight: 10,
-          watchlistOnly: false,
-          nav: 19450,
-          ytd: 31.8,
-          m1: 6.4,
-          w1: 2.6,
-          d1: 1.7,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'direct',
-          fxPair: 'USDJPY',
-          proxy: 'SOXX',
-          mood: '',
-          detail: 'SOX指数連動の低コスト型。値幅が大きいぶん、本日のプラス寄与を牽引。',
-          seriesSeed: [100, 105, 102, 99, 108, 115, 111, 120, 125, 122, 129.6, 131.8]
-        },
-        {
-          id: 'NOMURA_GLOBAL_SEMI_TR',
-          name: '野村世界業種別投資シリーズ（世界半導体株投資）',
-          shortName: '野村 世界半導体株',
-          weight: 10,
-          watchlistOnly: false,
-          nav: 48620,
-          ytd: 34.2,
-          m1: 6.1,
-          w1: 2.2,
-          d1: 1.4,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'proxy_usd',
-          fxPair: 'USDJPY',
-          proxy: 'SMH',
-          mood: '',
-          detail: '世界半導体セクターへ分散投資。直近はAIサーバー需要の回復と円安が追い風。',
-          seriesSeed: [100, 104, 108, 103, 112, 119, 115, 124, 129, 126, 132, 134.2]
-        },
-        {
-          id: 'EMAXIS_SLIM_ACWI_TR',
-          name: 'ｅＭＡＸＩＳ Ｓｌｉｍ 全世界株式（オール・カントリー）',
-          shortName: 'eMAXIS Slim オルカン',
-          weight: 20,
-          watchlistOnly: false,
-          nav: 29480,
-          ytd: 20.6,
-          m1: 3.2,
-          w1: 0.9,
-          d1: 0.6,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'proxy_usd',
-          fxPair: 'USDJPY',
-          proxy: 'ACWI',
-          mood: '',
-          detail: '主力20%枠のオルカンが全体を牽引。分散効果と円安寄与が両立。',
-          seriesSeed: [100, 102, 104, 103, 107, 111, 110, 114, 117, 117, 120.0, 120.6]
-        },
-        {
-          id: 'EMAXIS_NIKKEI_SEMI_TR',
-          name: 'ｅＭＡＸＩＳ 日経半導体株インデックス',
-          shortName: 'eMAXIS 日経半導体株',
-          weight: 10,
-          watchlistOnly: false,
-          nav: 14980,
-          ytd: 25.4,
-          m1: 4.5,
-          w1: 1.5,
-          d1: 1.1,
-          fx1d: 0.0,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'none',
-          fxPair: null,
-          proxy: '200A',
-          mood: '',
-          detail: '国内半導体関連株に連動。為替影響を受けないため円高局面での緩衝材にもなる。',
-          seriesSeed: [100, 103, 106, 102, 109, 114, 112, 118, 121, 120, 124, 125.4]
-        },
-        {
-          id: 'IFREE_FANG_PLUS_TR',
-          name: 'ｉＦｒｅｅＮＥＸＴ ＦＡＮＧ＋インデックス',
-          shortName: 'iFreeNEXT FANG+',
-          weight: 5,
-          watchlistOnly: false,
-          nav: 61840,
-          ytd: 38.9,
-          m1: 5.9,
-          w1: 2.0,
-          d1: 1.2,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'direct',
-          fxPair: 'USDJPY',
-          proxy: '316A',
-          mood: '',
-          detail: '超大型テック集中投資。YTDは11銘柄中でトップ水準。',
-          seriesSeed: [100, 106, 111, 105, 116, 124, 120, 129, 134, 131, 137.2, 138.9]
-        },
-        {
-          id: 'ONE_JP_DIV_SELECT_TR',
-          name: 'Ｏｎｅ高配当利回り厳選ジャパン',
-          shortName: 'One 高配当利回り厳選JP',
-          weight: 20,
-          watchlistOnly: false,
-          nav: 21730,
-          ytd: 18.2,
-          m1: 2.1,
-          w1: 0.7,
-          d1: 0.3,
-          fx1d: 0.0,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'none',
-          fxPair: null,
-          proxy: '1489',
-          mood: '',
-          detail: '最大比率20%のディフェンシブ枠。下落局面でのクッション役。',
-          seriesSeed: [100, 102, 104, 103, 107, 110, 109, 113, 116, 116, 117.8, 118.2]
-        },
-        {
-          id: 'NISSAY_US_MEGA10_TR',
-          name: 'ニッセイ・Ｓ米国グロース株式メガ１０インデックスファンド＜購入・換金手数料なし＞',
-          shortName: 'ニッセイ 米国メガ10',
-          weight: 5,
-          watchlistOnly: false,
-          nav: 13890,
-          ytd: 27.1,
-          m1: 4.9,
-          w1: 1.6,
-          d1: 0.8,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'direct',
-          fxPair: 'USDJPY',
-          proxy: 'MGK',
-          mood: '',
-          detail: '米国グロース上位10銘柄に集中。成長期待の強さがそのまま値動きに反映。',
-          seriesSeed: [100, 104, 107, 104, 111, 116, 114, 120, 123, 122, 126.1, 127.1]
-        },
-        {
-          id: 'NZAM_BETA_SP500_TR',
-          name: 'ＮＺＡＭ・ベータ Ｓ＆Ｐ５００',
-          shortName: 'NZAM S&P500',
-          weight: 5,
-          watchlistOnly: false,
-          nav: 25410,
-          ytd: 22.5,
-          m1: 3.5,
-          w1: 0.9,
-          d1: 0.5,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'direct',
-          fxPair: 'USDJPY',
-          proxy: 'SPY',
-          mood: '',
-          detail: '米国大型株のコア枠。安定した推移でポートフォリオの軸を支える。',
-          seriesSeed: [100, 102, 105, 103, 108, 112, 111, 116, 119, 118, 121.9, 122.5]
-        },
-        {
-          id: 'RAKUTEN_VTI_TR',
-          name: '楽天・全米株式インデックス・ファンド',
-          shortName: '楽天 VTI',
-          weight: 5,
-          watchlistOnly: false,
-          nav: 35920,
-          ytd: 23.1,
-          m1: 3.7,
-          w1: 1.0,
-          d1: 0.5,
-          fx1d: 0.4,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'direct',
-          fxPair: 'USDJPY',
-          proxy: 'VTI',
-          mood: '',
-          detail: '米国株式市場のほぼ全体を網羅。長期積立の土台。',
-          seriesSeed: [100, 102, 105, 103, 109, 113, 112, 117, 120, 119, 122.5, 123.1]
-        },
-        {
-          id: 'SMT_JP_DIV_ARISTOCRATS_TR',
-          name: 'ＳＭＴ 日本株配当貴族インデックス・オープン',
-          shortName: 'SMT 日本株配当貴族',
-          weight: 5,
-          watchlistOnly: false,
-          nav: 16840,
-          ytd: 15.8,
-          m1: 1.6,
-          w1: 0.5,
-          d1: 0.2,
-          fx1d: 0.0,
-          freshness: 'D-0',
-          status: 'ok',
-          fxMode: 'none',
-          fxPair: null,
-          proxy: '1489',
-          mood: '',
-          detail: '増配実績を重視した国内株式枠。ボラティリティ抑制に貢献。',
-          seriesSeed: [100, 101, 103, 102, 105, 108, 108, 111, 113, 113, 115.6, 115.8]
-        },
-        {
-          id: 'BIGDATA_EM_SMALL_TR',
-          name: 'ビッグデータ新興国小型株ファンド（１年決算型）',
-          shortName: 'ビッグデータ新興国小型',
-          weight: 5,
-          watchlistOnly: false,
-          nav: 13210,
-          ytd: 14.6,
-          m1: -0.8,
-          w1: 0.4,
-          d1: -0.4,
-          fx1d: 0.3,
-          freshness: 'D-1',
-          status: 'ok',
-          fxMode: 'proxy_usd',
-          fxPair: 'USDJPY',
-          proxy: 'EEMS',
-          mood: '',
-          detail: '新興国小型株のサテライト枠。反映タイミングが1日遅れやすい点に留意。',
-          seriesSeed: [100, 101, 104, 102, 106, 109, 108, 112, 115, 115.6, 115.1, 114.6]
-        }
-      ];
-
-      // 監視枠（ウェイト0%・ポートフォリオ合計100%から除外）
-      const WATCHLIST_FUNDS = [
-        {
-          id: 'NISSAY_NIKKEI_NL',
-          name: 'ニッセイ日経平均インデックスファンド（購入・換金手数料なし）',
-          shortName: 'ニッセイ 日経平均',
-          weight: 0,
-          watchlistOnly: true,
-          nav: null,
-          ytd: null,
-          m1: null,
-          w1: null,
-          d1: null,
-          fx1d: 0.0,
-          freshness: '未取得',
-          status: 'missing',
-          fxMode: 'none',
-          fxPair: null,
-          proxy: '2931316B',
-          mood: '',
-          detail: '日経平均連動の監視枠。保有集計には含めない。',
-          seriesSeed: [100, 101, 102, 103, 104, 105]
-        },
-        {
-          id: 'EMAXIS_SLIM_TOPIX',
-          name: 'ｅＭＡＸＩＳ Ｓｌｉｍ 国内株式（ＴＯＰＩＸ）',
-          shortName: 'Slim TOPIX',
-          weight: 0,
-          watchlistOnly: true,
-          nav: null,
-          ytd: null,
-          m1: null,
-          w1: null,
-          d1: null,
-          fx1d: 0.0,
-          freshness: '未取得',
-          status: 'missing',
-          fxMode: 'none',
-          fxPair: null,
-          proxy: '03317172',
-          mood: '',
-          detail: 'TOPIX連動の監視枠。保有集計には含めない。',
-          seriesSeed: [100, 101, 102, 103, 104, 105]
-        },
-        {
-          id: 'EMAXIS_SLIM_SP500',
-          name: 'ｅＭＡＸＩＳ Ｓｌｉｍ 米国株式（Ｓ＆Ｐ５００）',
-          shortName: 'Slim S&P500',
-          weight: 0,
-          watchlistOnly: true,
-          nav: null,
-          ytd: null,
-          m1: null,
-          w1: null,
-          d1: null,
-          fx1d: 0.4,
-          freshness: '未取得',
-          status: 'missing',
-          fxMode: 'direct',
-          fxPair: 'USDJPY',
-          proxy: '03311187',
-          mood: '',
-          detail: 'S&P500連動の監視枠。保有集計には含めない。',
-          seriesSeed: [100, 102, 103, 105, 106, 108]
-        },
-        {
-          id: 'EMAXIS_SLIM_EM',
-          name: 'ｅＭＡＸＩＳ Ｓｌｉｍ 新興国株式インデックス',
-          shortName: 'Slim 新興国株式',
-          weight: 0,
-          watchlistOnly: true,
-          nav: null,
-          ytd: null,
-          m1: null,
-          w1: null,
-          d1: null,
-          fx1d: 0.3,
-          freshness: '未取得',
-          status: 'missing',
-          fxMode: 'proxy_usd',
-          fxPair: 'USDJPY',
-          proxy: '0331C177',
-          mood: '',
-          detail: '新興国株式連動の監視枠。保有集計には含めない。',
-          seriesSeed: [100, 100.5, 101.2, 102.0, 102.8, 103.5]
-        }
-      ];
-
-      const BASE_CATALOG = [...INITIAL_FUNDS, ...WATCHLIST_FUNDS];
       const SERIES_COLORS = ['#34d399', '#60a5fa', '#fbbf24', '#c084fc'];
+      const WATCH_IDS = new Set([
+        'NISSAY_NIKKEI_NL', 'EMAXIS_SLIM_TOPIX', 'EMAXIS_SLIM_SP500', 'EMAXIS_SLIM_EM'
+      ]);
+      const SHORT_NAMES = {
+        NISSAY_SOX_TR: 'ニッセイ SOX',
+        NOMURA_GLOBAL_SEMI_TR: '野村 世界半導体株',
+        EMAXIS_SLIM_ACWI_TR: 'eMAXIS Slim オルカン',
+        EMAXIS_NIKKEI_SEMI_TR: 'eMAXIS 日経半導体株',
+        IFREE_FANG_PLUS_TR: 'iFreeNEXT FANG+',
+        ONE_JP_DIV_SELECT_TR: 'One 高配当利回り厳選JP',
+        NISSAY_US_MEGA10_TR: 'ニッセイ 米国メガ10',
+        NZAM_BETA_SP500_TR: 'NZAM S&P500',
+        RAKUTEN_VTI_TR: '楽天 VTI',
+        SMT_JP_DIV_ARISTOCRATS_TR: 'SMT 日本株配当貴族',
+        BIGDATA_EM_SMALL_TR: 'ビッグデータ新興国小型',
+        NISSAY_NIKKEI_NL: 'ニッセイ 日経平均',
+        EMAXIS_SLIM_TOPIX: 'Slim TOPIX',
+        EMAXIS_SLIM_SP500: 'Slim S&P500',
+        EMAXIS_SLIM_EM: 'Slim 新興国株式'
+      };
+      const PROXIES = {
+        NISSAY_SOX_TR: 'SOXX', NOMURA_GLOBAL_SEMI_TR: 'SMH', EMAXIS_SLIM_ACWI_TR: 'ACWI',
+        EMAXIS_NIKKEI_SEMI_TR: '200A', IFREE_FANG_PLUS_TR: '316A', ONE_JP_DIV_SELECT_TR: '1489',
+        NISSAY_US_MEGA10_TR: 'MGK', NZAM_BETA_SP500_TR: 'SPY', RAKUTEN_VTI_TR: 'VTI',
+        SMT_JP_DIV_ARISTOCRATS_TR: '1489', BIGDATA_EM_SMALL_TR: 'EEMS',
+        NISSAY_NIKKEI_NL: '2931316B', EMAXIS_SLIM_TOPIX: '03317172',
+        EMAXIS_SLIM_SP500: '03311187', EMAXIS_SLIM_EM: '0331C177'
+      };
 
       const state = {
-        funds: structuredClone(BASE_CATALOG),
+        funds: [],
         historySeries: null,
         aiSummary: null,
         runMeta: null,
@@ -657,60 +350,38 @@ index_composite
         showAcwiBenchmark: true,
         showFxBreakdown: true,
         expandComments: true,
-        asOf: '2026-12-19',
-        fxRate: '¥154.20',
-        fxDelta: '+0.38%',
-        fxDeltaClass: 'text-emerald-400 font-mono',
-        sourceLabel: '内蔵サンプルデータ（初期表示）',
-        bannerMeta: '2026-12-19 08:00 JST 確定値',
-        maxDd: -12.3,
-        vol: 19.7
+        asOf: '—',
+        fxRate: '—',
+        fxDelta: '—',
+        fxDeltaClass: 'text-slate-400 font-mono',
+        sourceLabel: '未読込',
+        bannerMeta: '—',
+        maxDd: null,
+        vol: null
       };
 
-      function isWatchlistFund(f) {
-        return Boolean(f.watchlistOnly);
-      }
+      const isWatch = (f) => Boolean(f.watchlistOnly);
+      const isMissing = (f) => f.status === 'missing' || f.d1 == null || Number.isNaN(Number(f.d1));
+      const fmtPct = (v, d = 1) => (v == null || Number.isNaN(Number(v)) ? '—' : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}%`);
+      const fmtPt = (v) => (v == null || Number.isNaN(Number(v)) ? '—' : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}pt`);
+      const fmtNav = (v) => (v == null || Number.isNaN(Number(v)) ? '未取得' : `¥${Number(v).toLocaleString('ja-JP')}`);
+      const deltaCls = (v) => (v == null || Number.isNaN(Number(v)) ? 'text-slate-500' : Number(v) >= 0 ? 'text-emerald-400' : 'text-rose-400');
 
-      function isMissingFund(f) {
-        return f.status === 'missing' || f.d1 === null || f.d1 === undefined || Number.isNaN(Number(f.d1));
-      }
-
-      function fmtPct(v, digits = 1) {
-        if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
-        const num = Number(v);
-        return `${num >= 0 ? '+' : ''}${num.toFixed(digits)}%`;
-      }
-
-      function fmtPt(v) {
-        if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
-        const num = Number(v);
-        return `${num >= 0 ? '+' : ''}${num.toFixed(2)}pt`;
-      }
-
-      function fmtNav(v) {
-        if (v === null || v === undefined || Number.isNaN(Number(v))) return '未取得';
-        return `¥${Number(v).toLocaleString('ja-JP')}`;
-      }
-
-      function formatTimestampJst(raw) {
+      function formatJst(raw) {
         if (!raw) return null;
         const d = new Date(String(raw));
         if (Number.isNaN(d.getTime())) return String(raw);
-        const parts = new Intl.DateTimeFormat('sv-SE', {
-          timeZone: 'Asia/Tokyo',
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).formatToParts(d);
-        const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-        return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute} JST`;
+        const parts = Object.fromEntries(
+          new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', hour12: false
+          }).formatToParts(d).map((p) => [p.type, p.value])
+        );
+        return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute} JST`;
       }
 
-      function heatClass1D(f) {
-        if (isMissingFund(f)) return 'bg-slate-800/70 text-slate-400 border border-slate-700/70';
+      function heat1D(f) {
+        if (isMissing(f)) return 'bg-slate-800/70 text-slate-400 border border-slate-700/70';
         const v = Number(f.d1);
         if (v >= 1.2) return 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40';
         if (v > 0) return 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
@@ -719,223 +390,57 @@ index_composite
         return 'bg-rose-500/25 text-rose-200 border border-rose-400/40';
       }
 
-      function deltaColorClass(v) {
-        if (v === null || v === undefined || Number.isNaN(Number(v))) return 'text-slate-500';
-        return Number(v) >= 0 ? 'text-emerald-400' : 'text-rose-400';
-      }
-
-      function freshnessBadgeHtml(f) {
-        if (isMissingFund(f) || f.freshness === '未取得') {
-          return '<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-mono whitespace-nowrap bg-amber-500/15 text-amber-200 border border-amber-400/40">未取得</span>';
+      function freshBadge(f) {
+        if (isMissing(f) || f.freshness === '未取得') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-200 border border-amber-400/40">未取得</span>';
         }
-        if (f.freshness === 'D-1') {
-          return '<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-mono whitespace-nowrap bg-amber-500/15 text-amber-200 border border-amber-400/35">D-1</span>';
-        }
-        return `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-mono whitespace-nowrap bg-emerald-500/15 text-emerald-200 border border-emerald-400/35">${f.freshness || 'D-0'}</span>`;
-      }
-
-      function getFundById(id) {
-        return state.funds.find((f) => f.id === id) || null;
-      }
-
-      function buildMoodText(f, context = {}) {
-        const custom = typeof f.mood === 'string' ? f.mood.trim() : '';
-        if (custom && !custom.includes('MUFG API対象外') && !custom.includes('円安寄与')) {
-          return custom;
-        }
-
-        if (isMissingFund(f)) {
-          return isWatchlistFund(f)
-            ? '基準価額未取得（参照コード要確認）'
-            : '前日データ未取得のため計算除外';
-        }
-
-        const d1 = Number(f.d1);
-        const w1 = f.w1 === null || f.w1 === undefined ? null : Number(f.w1);
-        const m1 = f.m1 === null || f.m1 === undefined ? null : Number(f.m1);
-        const ytd = f.ytd === null || f.ytd === undefined ? null : Number(f.ytd);
-        const lagNote = f.freshness && f.freshness !== 'D-0' ? `${f.freshness}反映：` : '';
-
-        if (isWatchlistFund(f)) {
-          if (f.id === 'NISSAY_NIKKEI_NL') {
-            const topix = getFundById('EMAXIS_SLIM_TOPIX');
-            const diff = topix && topix.d1 != null ? (d1 - Number(topix.d1)) : null;
-            return `${lagNote}TOPIX比${diff !== null ? fmtPt(diff) : '比較中'}。先物・大型寄りの値動き確認用`;
-          }
-          if (f.id === 'EMAXIS_SLIM_TOPIX') {
-            const divFund = getFundById('ONE_JP_DIV_SELECT_TR');
-            const gap = divFund && divFund.d1 != null ? (d1 - Number(divFund.d1)) : null;
-            return `${lagNote}高配当JP比${gap !== null ? fmtPt(gap) : '比較中'}。国内比率見直し時の基準軸`;
-          }
-          if (f.id === 'EMAXIS_SLIM_SP500') {
-            const core = getFundById('NZAM_BETA_SP500_TR');
-            const m1Note = m1 !== null && m1 < 0 ? '月次マイナス圏は本体と同水準' : '本体S&P500の代替候補';
-            return `${lagNote}${core ? '本体と同軌道・' : ''}${m1Note}`;
-          }
-          if (f.id === 'EMAXIS_SLIM_EM') {
-            const small = getFundById('BIGDATA_EM_SMALL_TR');
-            const diff = small && small.d1 != null ? (d1 - Number(small.d1)) : null;
-            return `${lagNote}新興国小型比${diff !== null ? fmtPt(diff) : '比較中'}。広域分散の乗り換え比較枠`;
-          }
-        }
-
-        const tags = [];
-        if (d1 > 0.5 && m1 !== null && m1 < 0) {
-          tags.push('月次マイナス圏から戻し');
-        } else if (d1 < -0.5 && m1 !== null && m1 > 3) {
-          tags.push('強い月次トレンド内の押し目');
-        }
-
-        if (d1 < 0.5 && w1 !== null && w1 >= 5.0) {
-          tags.push('短期は一服も週次が突出');
-        } else if (d1 > 1.0 && w1 !== null && w1 < 1.0) {
-          tags.push('単日急伸・週次は出遅れ解消途上');
-        }
-
-        if (ytd !== null && ytd >= 30 && d1 > 0) {
-          tags.push('年高圏のモメンタム継続');
-        }
-
-        const rank = context.contribRank;
-        const roleById = {
-          NISSAY_SOX_TR: rank === 1 ? '寄与首位。半導体主導で値幅拡大' : 'SOX連動で高ベータ牽引',
-          NOMURA_GLOBAL_SEMI_TR: '世界半導体が追随。需給改善を確認',
-          EMAXIS_SLIM_ACWI_TR: '主力20%の軸。地合い回復を吸収',
-          IFREE_FANG_PLUS_TR: 'メガテック集中。上抜け時の伸び代大',
-          NISSAY_US_MEGA10_TR: '上位大型偏重の恩恵。指数主導',
-          ONE_JP_DIV_SELECT_TR: '20%の防波堤。過熱感抑えつつ底堅い',
-          NZAM_BETA_SP500_TR: '米国コアの基準。過不足ない追随',
-          RAKUTEN_VTI_TR: '全米広域をカバー。長期積立の土台',
-          BIGDATA_EM_SMALL_TR: m1 !== null && m1 < 0 ? '新興国小型の調整継続に注意' : '小型株の戻りを試す展開',
-          SMT_JP_DIV_ARISTOCRATS_TR: '増配株軸で低ボラ維持。派手さ薄め',
-          EMAXIS_NIKKEI_SEMI_TR: '国内半導体枠。YTD優位を維持'
-        };
-
-        const baseText = roleById[f.id] || (d1 >= 0 ? '前日は買い優勢' : '前日は売り優勢');
-        return tags.length > 0 ? `${lagNote}${tags[0]}。${baseText}` : `${lagNote}${baseText}`;
+        const cls = f.freshness === 'D-1'
+          ? 'bg-amber-500/15 text-amber-200 border-amber-400/35'
+          : 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35';
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono border ${cls}">${f.freshness || 'D-0'}</span>`;
       }
 
       function computeStats() {
-        const portfolioFunds = state.funds.filter((f) => !isWatchlistFund(f));
-        const watchFunds = state.funds.filter((f) => isWatchlistFund(f));
+        const pf = state.funds.filter((f) => !isWatch(f));
+        const wf = state.funds.filter(isWatch);
+        const totalWeightSum = pf.reduce((a, f) => a + (Number(f.weight) || 0), 0);
+        const validPf = pf.filter((f) => !isMissing(f));
+        const validAll = state.funds.filter((f) => !isMissing(f));
+        const validW = validPf.reduce((a, f) => a + (Number(f.weight) || 0), 0);
 
-        const totalWeightSum = portfolioFunds.reduce((acc, f) => acc + (Number(f.weight) || 0), 0);
-        const validPortfolio = portfolioFunds.filter((f) => !isMissingFund(f));
-        const validAllForSimple = state.funds.filter((f) => !isMissingFund(f));
-        const missingPortfolioFunds = portfolioFunds.filter((f) => isMissingFund(f));
-
-        const validWeightSum = validPortfolio.reduce((acc, f) => acc + (Number(f.weight) || 0), 0);
-        const weighted1d = validWeightSum > 0
-          ? validPortfolio.reduce((acc, f) => acc + (Number(f.weight) || 0) * Number(f.d1), 0) / 100
-          : null;
-
-        const simple1d = validAllForSimple.length > 0
-          ? validAllForSimple.reduce((acc, f) => acc + Number(f.d1), 0) / validAllForSimple.length
-          : null;
-
-        const validYtdFunds = portfolioFunds.filter((f) => f.ytd !== null && f.ytd !== undefined && !Number.isNaN(Number(f.ytd)));
-        const weightedYtd = validYtdFunds.length > 0
-          ? validYtdFunds.reduce((acc, f) => acc + (Number(f.weight) || 0) * Number(f.ytd), 0) / 100
-          : null;
-
-        const weightedFx1d = validPortfolio.length > 0
-          ? validPortfolio.reduce((acc, f) => acc + (Number(f.weight) || 0) * (Number(f.fx1d) || 0), 0) / 100
-          : null;
+        const weighted1d = validW > 0 ? validPf.reduce((a, f) => a + (Number(f.weight) || 0) * Number(f.d1), 0) / 100 : null;
+        const simple1d = validAll.length ? validAll.reduce((a, f) => a + Number(f.d1), 0) / validAll.length : null;
+        const validYtd = pf.filter((f) => f.ytd != null && !Number.isNaN(Number(f.ytd)));
+        const weightedYtd = validYtd.length ? validYtd.reduce((a, f) => a + (Number(f.weight) || 0) * Number(f.ytd), 0) / 100 : null;
+        const weightedFx1d = validPf.length ? validPf.reduce((a, f) => a + (Number(f.weight) || 0) * (Number(f.fx1d) || 0), 0) / 100 : null;
 
         const contribMap = new Map();
-        let maxPos = null;
-        let maxNeg = null;
-
-        state.funds.forEach((f) => {
-          if (isWatchlistFund(f) || isMissingFund(f)) {
-            contribMap.set(f.id, null);
-            return;
-          }
+        let maxPos = null, maxNeg = null;
+        for (const f of state.funds) {
+          if (isWatch(f) || isMissing(f)) { contribMap.set(f.id, null); continue; }
           const pt = ((Number(f.weight) || 0) * Number(f.d1)) / 100;
           contribMap.set(f.id, pt);
           if (!maxPos || pt > maxPos.pt) maxPos = { fund: f, pt };
           if (pt < 0 && (!maxNeg || pt < maxNeg.pt)) maxNeg = { fund: f, pt };
-        });
-
+        }
         return {
-          totalCount: state.funds.length,
-          portfolioCount: portfolioFunds.length,
-          watchCount: watchFunds.length,
-          totalWeightSum,
-          validCount: validPortfolio.length,
-          missingCount: missingPortfolioFunds.length,
-          missingFunds: missingPortfolioFunds,
-          weighted1d,
-          simple1d,
-          weightedYtd,
-          weightedFx1d,
-          contribMap,
-          maxPos,
-          maxNeg
+          totalCount: state.funds.length, pfCount: pf.length, watchCount: wf.length,
+          totalWeightSum, missingCount: pf.filter(isMissing).length,
+          weighted1d, simple1d, weightedYtd, weightedFx1d, contribMap, maxPos, maxNeg
         };
       }
 
-      function buildDailySummary(stats) {
-        const batchSummary = state.aiSummary && state.aiSummary[state.tone];
-        if (typeof batchSummary === 'string' && batchSummary.trim().length > 0) {
-          return batchSummary.trim();
-        }
-        const w1d = fmtPct(stats.weighted1d);
-        const fx = stats.weightedFx1d === null ? '—' : fmtPct(stats.weightedFx1d);
+      function buildSummary(stats) {
+        const custom = state.aiSummary?.[state.tone];
+        if (typeof custom === 'string' && custom.trim()) return custom.trim();
+        if (!state.funds.length) return '最新データ（./data/latest.json）を読み込み中です。';
+        const w1d = fmtPct(stats.weighted1d), fx = fmtPct(stats.weightedFx1d);
         const pos = stats.maxPos ? `${stats.maxPos.fund.shortName}（${fmtPt(stats.maxPos.pt)}）` : '—';
         const neg = stats.maxNeg ? `${stats.maxNeg.fund.shortName}（${fmtPt(stats.maxNeg.pt)}）` : '該当なし';
-        const missNote = stats.missingCount > 0 ? `（本体${stats.missingCount}銘柄は未取得で除外）` : '';
-
-        const direction = stats.weighted1d >= 1.2
-          ? 'しっかり上昇'
-          : stats.weighted1d > 0.15
-            ? '底堅く上昇'
-            : stats.weighted1d >= -0.15
-              ? 'まちまち・横ばい圏'
-              : stats.weighted1d > -1.2
-                ? 'やや軟調'
-                : '広範に下落';
-
-        if (state.tone === 'cool') {
-          return `前日総評: ${direction}（加重1D ${w1d}、為替寄与 ${fx}）。最大寄与は ${pos}、最大負寄与は ${neg}${missNote}。`;
-        }
-        return stats.maxNeg
-          ? `前日は${direction}！加重1Dは ${w1d}（為替寄与 ${fx}）、${pos} が牽引し、${neg} が重しに${missNote}。`
-          : `前日は${direction}！加重1Dは ${w1d}（為替寄与 ${fx}）、${pos} が牽引し、マイナス寄与はなし${missNote}。`;
-      }
-
-      function getSortedFunds(contribMap) {
-        const arr = [...state.funds];
-        arr.sort((a, b) => {
-          const aWatch = isWatchlistFund(a);
-          const bWatch = isWatchlistFund(b);
-          if (aWatch && !bWatch) return 1;
-          if (!aWatch && bWatch) return -1;
-
-          const aMiss = isMissingFund(a);
-          const bMiss = isMissingFund(b);
-          if (aMiss && !bMiss) return 1;
-          if (!aMiss && bMiss) return -1;
-
-          switch (state.sortKey) {
-            case 'weight':
-              return (Number(b.weight) || 0) - (Number(a.weight) || 0);
-            case 'nav':
-              return (Number(b.nav) || -1) - (Number(a.nav) || -1);
-            case 'd1':
-              return (Number(b.d1) || -999) - (Number(a.d1) || -999);
-            case 'w1':
-              return (Number(b.w1) || -999) - (Number(a.w1) || -999);
-            case 'm1':
-              return (Number(b.m1) || -999) - (Number(a.m1) || -999);
-            case 'ytd':
-              return (Number(b.ytd) || -999) - (Number(a.ytd) || -999);
-            case 'contrib':
-            default:
-              return (contribMap.get(b.id) ?? -999) - (contribMap.get(a.id) ?? -999);
-          }
-        });
-        return arr;
+        const dir = stats.weighted1d >= 1.2 ? 'しっかり上昇' : stats.weighted1d > 0.15 ? '底堅く上昇' : stats.weighted1d >= -0.15 ? 'まちまち・横ばい圏' : stats.weighted1d > -1.2 ? 'やや軟調' : '広範に下落';
+        return state.tone === 'cool'
+          ? `前日総評: ${dir}（加重1D ${w1d}、為替寄与 ${fx}）。最大寄与 ${pos}、最大負寄与 ${neg}。`
+          : `前日は${dir}！加重1D ${w1d}（為替寄与 ${fx}）、${pos} が牽引、${neg} が重し。`;
       }
 
       function renderRunMeta() {
@@ -943,534 +448,254 @@ index_composite
         const drawer = document.getElementById('runMetaDrawer');
         const summaryEl = document.getElementById('runMetaSummary');
         const listEl = document.getElementById('runMetaList');
-        if (!badge || !drawer || !summaryEl || !listEl) return;
-
         const meta = state.runMeta;
         const stampMs = state.lastUpdatedAt ? Date.parse(state.lastUpdatedAt) : NaN;
-        const isStaleAge = Number.isFinite(stampMs) && (Date.now() - stampMs) > 30 * 3600 * 1000;
+        const stale = Number.isFinite(stampMs) && (Date.now() - stampMs) > 30 * 3600 * 1000;
 
         if (!meta) {
-          badge.textContent = isStaleAge ? '実行状態: 更新停滞疑い' : '実行状態: サンプル/未読込';
-          badge.className = 'px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px] whitespace-nowrap cursor-pointer hover:brightness-110 transition';
-          summaryEl.textContent = 'run_meta 未検出（内蔵サンプルまたは旧JSON）';
-          listEl.innerHTML = isStaleAge
-            ? '<li>[WARN] 最終更新から30時間以上経過しています（自動実行停止の可能性）</li>'
-            : '<li class="text-slate-400 list-none">実行ログはありません。</li>';
+          badge.textContent = stale ? '実行状態: 更新停滞疑い' : '実行状態: 未確認';
+          badge.className = 'px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px] whitespace-nowrap cursor-pointer';
+          summaryEl.textContent = 'run_meta 未検出';
+          listEl.innerHTML = stale ? '<li>[WARN] 最終更新から30時間以上経過</li>' : '<li class="text-slate-400 list-none">ログなし</li>';
           return;
         }
-
-        const effectiveStatus = meta.run_status === 'error'
-          ? 'error'
-          : (meta.run_status === 'warn' || isStaleAge ? 'warn' : 'ok');
-
-        const labelMap = {
-          ok: `実行OK · Gemini:${meta.gemini_status || 'ok'} · ${meta.resolved_count}/${meta.total_count}`,
-          warn: `警告あり · Gemini:${meta.gemini_status || '?'} · ${meta.resolved_count}/${meta.total_count}`,
-          error: `実行エラー · ${meta.resolved_count}/${meta.total_count}`
-        };
-
-        const styleMap = {
+        const status = meta.run_status === 'error' ? 'error' : (meta.run_status === 'warn' || stale ? 'warn' : 'ok');
+        const style = {
           ok: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200',
           warn: 'bg-amber-500/15 border-amber-400/40 text-amber-200',
           error: 'bg-rose-500/15 border-rose-500/40 text-rose-200'
-        };
-
-        badge.textContent = labelMap[effectiveStatus];
-        badge.className = `px-2.5 py-1 rounded-lg border font-mono text-[11px] whitespace-nowrap cursor-pointer hover:brightness-110 transition ${styleMap[effectiveStatus]}`;
-
+        }[status];
+        badge.textContent = `${status.toUpperCase()} · Gemini:${meta.gemini_status || '?'} · ${meta.resolved_count}/${meta.total_count}`;
+        badge.className = `px-2.5 py-1 rounded-lg border font-mono text-[11px] whitespace-nowrap cursor-pointer ${style}`;
         const items = [
-          ...(Array.isArray(meta.errors) ? meta.errors.map((e) => `[ERROR] ${e}`) : []),
-          ...(Array.isArray(meta.warnings) ? meta.warnings.map((w) => `[WARN] ${w}`) : []),
-          ...(meta.fx_stale ? ['[WARN] FXレートが前回値保持（stale）です'] : []),
-          ...(isStaleAge ? ['[WARN] 最終更新から30時間以上経過しています（自動実行停止の可能性）'] : [])
+          ...(meta.errors || []).map((e) => `[ERROR] ${e}`),
+          ...(meta.warnings || []).map((w) => `[WARN] ${w}`),
+          ...(meta.fx_stale ? ['[WARN] FXレート前回値保持'] : []),
+          ...(stale ? ['[WARN] 最終更新から30時間以上経過'] : [])
         ];
-
-        summaryEl.textContent = `FX元: ${meta.fx_source || '—'} / 未取得: ${(meta.missing_ids || []).length}件 / 警告・エラー: ${items.length}件`;
-        listEl.innerHTML = items.length
-          ? items.map((t) => `<li>${t}</li>`).join('')
-          : '<li class="text-emerald-300 list-none">エラー・警告はありません。</li>';
+        summaryEl.textContent = `FX元: ${meta.fx_source || '—'} / 未取得: ${(meta.missing_ids || []).length}件`;
+        listEl.innerHTML = items.length ? items.map((t) => `<li>${t}</li>`).join('') : '<li class="text-emerald-300 list-none">問題なし</li>';
+        drawer.dataset.noop = '1';
       }
 
       function renderHeaderAndStats(stats) {
         document.getElementById('asOfLabel').textContent = state.asOf;
         document.getElementById('fxRateLabel').textContent = state.fxRate;
+        const fxDelta = document.getElementById('fxDeltaLabel');
+        fxDelta.textContent = state.fxDelta;
+        fxDelta.className = state.fxDeltaClass;
 
-        const fxDeltaEl = document.getElementById('fxDeltaLabel');
-        fxDeltaEl.textContent = state.fxDelta;
-        fxDeltaEl.className = state.fxDeltaClass;
-
-        document.getElementById('tableCountLabel').textContent =
-          `騰落率ヒートマップ＆保有寄与一覧（${stats.totalCount}銘柄：本体${stats.portfolioCount}＋監視${stats.watchCount}）`;
-
+        document.getElementById('tableCountLabel').textContent = `騰落率ヒートマップ＆保有寄与一覧（${stats.totalCount}銘柄：本体${stats.pfCount}＋監視${stats.watchCount}）`;
         document.getElementById('sourceStatusText').textContent = `データ元: ${state.sourceLabel}`;
         document.getElementById('bannerMetaBadge').textContent = state.bannerMeta;
 
-        const diff = Math.abs(stats.totalWeightSum - 100);
-        const weightOk = diff < 0.2;
-
+        const weightOk = Math.abs(stats.totalWeightSum - 100) < 0.2;
         const sumEl = document.getElementById('weightSumStatus');
         sumEl.textContent = `保有割合合計: ${stats.totalWeightSum.toFixed(1)}%`;
         sumEl.className = `font-mono tabular-nums whitespace-nowrap shrink-0 ${weightOk ? 'text-emerald-300' : 'text-amber-300 font-semibold'}`;
 
-        const headerBadge = document.getElementById('headerWeightBadge');
-        headerBadge.textContent = `合計 ${stats.totalWeightSum.toFixed(1)}%`;
-        headerBadge.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-mono font-semibold tabular-nums whitespace-nowrap shrink-0 ${
-          weightOk
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-            : 'bg-amber-500/15 border-amber-400/40 text-amber-200'
-        }`;
+        const badge = document.getElementById('headerWeightBadge');
+        badge.textContent = `合計 ${stats.totalWeightSum.toFixed(1)}%`;
+        badge.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-mono font-semibold tabular-nums whitespace-nowrap shrink-0 ${weightOk ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-amber-500/15 border-amber-400/40 text-amber-200'}`;
 
-        const missingBadge = document.getElementById('missingCountBadge');
+        const missBadge = document.getElementById('missingCountBadge');
         const msgEl = document.getElementById('statusBannerMsg');
         if (stats.missingCount > 0) {
-          missingBadge.classList.remove('hidden');
-          missingBadge.textContent = `本体未取得 ${stats.missingCount}銘柄（計算除外）`;
-          msgEl.textContent = '本体銘柄の一部が未取得のため計算から除外しています（監視枠0%は除外）。';
+          missBadge.classList.remove('hidden');
+          missBadge.textContent = `本体未取得 ${stats.missingCount}銘柄（計算除外）`;
+          msgEl.textContent = '本体の一部が未取得のため計算から除外しています（監視枠0%は除外）。';
           msgEl.className = 'text-amber-200';
         } else {
-          missingBadge.classList.add('hidden');
-          msgEl.textContent = weightOk
-            ? `本体${stats.portfolioCount}銘柄の保有割合が100%に揃っています（監視${stats.watchCount}銘柄は0%除外）。`
-            : '本体銘柄の保有割合合計が100%からズレています。設定ファイルまたはJSONのweight_pctを確認してください。';
+          missBadge.classList.add('hidden');
+          msgEl.textContent = weightOk ? '保有割合合計100%（監視枠0%除外）。' : '保有割合合計が100%からズレています。';
           msgEl.className = weightOk ? 'text-slate-400' : 'text-amber-300';
         }
 
         renderRunMeta();
-        document.getElementById('aiHeadlineText').textContent = buildDailySummary(stats);
+        document.getElementById('aiHeadlineText').textContent = buildSummary(stats);
 
-        const posName = stats.maxPos ? stats.maxPos.fund.shortName : '—';
-        const posPt = stats.maxPos ? fmtPt(stats.maxPos.pt) : '—';
-        const posTitle = stats.maxPos ? `${stats.maxPos.fund.name} (${posPt})` : '—';
-
-        const negName = stats.maxNeg ? stats.maxNeg.fund.shortName : '該当なし';
-        const negPt = stats.maxNeg ? fmtPt(stats.maxNeg.pt) : '—';
-        const negTitle = stats.maxNeg ? `${stats.maxNeg.fund.name} (${negPt})` : '—';
-
-        document.getElementById('summaryMetrics').innerHTML = `
+        const kpi = (label, val, cls, extra = '') => `
           <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0">
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">加重平均 1D</div>
-            <div class="text-sm font-bold mt-0.5 whitespace-nowrap ${deltaColorClass(stats.weighted1d)}">${fmtPct(stats.weighted1d)}</div>
-          </div>
-          <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0">
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">単純平均 1D</div>
-            <div class="text-sm font-bold text-slate-200 mt-0.5 whitespace-nowrap">${fmtPct(stats.simple1d)}</div>
-          </div>
-          <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0">
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">加重 YTD</div>
-            <div class="text-sm font-bold mt-0.5 whitespace-nowrap ${deltaColorClass(stats.weightedYtd)}">${fmtPct(stats.weightedYtd)}</div>
-          </div>
-          <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0" title="${posTitle}">
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">最大プラス寄与</div>
+            <div class="text-[10px] text-slate-400 whitespace-nowrap">${label}</div>
+            <div class="text-sm font-bold mt-0.5 whitespace-nowrap ${cls}">${val}${extra}</div>
+          </div>`;
+        const contribCard = (label, item, cls) => `
+          <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0" title="${item ? `${item.fund.name} (${fmtPt(item.pt)})` : ''}">
+            <div class="text-[10px] text-slate-400 whitespace-nowrap">${label}</div>
             <div class="mt-0.5 flex items-baseline justify-between gap-1.5 min-w-0">
-              <span class="text-xs font-semibold text-emerald-200 truncate min-w-0 flex-1">${posName}</span>
-              <span class="text-xs font-bold text-emerald-400 whitespace-nowrap shrink-0">${posPt}</span>
+              <span class="text-xs font-semibold text-slate-200 truncate min-w-0 flex-1">${item ? item.fund.shortName : '—'}</span>
+              <span class="text-xs font-bold ${cls} whitespace-nowrap shrink-0">${item ? fmtPt(item.pt) : '—'}</span>
             </div>
-          </div>
-          <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0" title="${negTitle}">
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">最大マイナス寄与</div>
-            <div class="mt-0.5 flex items-baseline justify-between gap-1.5 min-w-0">
-              <span class="text-xs font-semibold text-rose-200 truncate min-w-0 flex-1">${negName}</span>
-              <span class="text-xs font-bold text-rose-400 whitespace-nowrap shrink-0">${negPt}</span>
-            </div>
-          </div>
-          <div class="bg-surface-950/85 border border-surface-800 rounded-xl p-2.5 min-w-0">
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">為替寄与 (1D)</div>
-            <div class="text-sm font-bold text-sky-300 mt-0.5 whitespace-nowrap">${fmtPct(stats.weightedFx1d)}</div>
-          </div>
-        `;
+          </div>`;
+
+        document.getElementById('summaryMetrics').innerHTML =
+          kpi('加重平均 1D', fmtPct(stats.weighted1d), deltaCls(stats.weighted1d)) +
+          kpi('単純平均 1D', fmtPct(stats.simple1d), 'text-slate-200') +
+          kpi('加重 YTD', fmtPct(stats.weightedYtd), deltaCls(stats.weightedYtd)) +
+          contribCard('最大プラス寄与', stats.maxPos, 'text-emerald-400') +
+          contribCard('最大マイナス寄与', stats.maxNeg, 'text-rose-400') +
+          kpi('為替寄与 (1D)', fmtPct(stats.weightedFx1d), 'text-sky-300');
 
         const kpiYtd = document.getElementById('kpiWeightedYtd');
         kpiYtd.textContent = fmtPct(stats.weightedYtd);
-        kpiYtd.className = `text-xl font-bold mt-1 tabular-nums ${deltaColorClass(stats.weightedYtd)}`;
+        kpiYtd.className = `text-xl font-bold mt-1 tabular-nums ${deltaCls(stats.weightedYtd)}`;
         document.getElementById('kpiMaxDd').textContent = fmtPct(state.maxDd);
-        document.getElementById('kpiVol').textContent = `${Number(state.vol).toFixed(1)}%`;
+        document.getElementById('kpiVol').textContent = state.vol == null ? '—' : `${Number(state.vol).toFixed(1)}%`;
       }
 
       function renderTable(stats) {
         const tbody = document.getElementById('tableBody');
-        const rows = getSortedFunds(stats.contribMap);
-        const commentClass = state.expandComments
-          ? 'whitespace-normal break-words leading-snug text-[11px] text-slate-200'
-          : 'truncate text-[11px] text-slate-200';
+        const rows = [...state.funds].sort((a, b) => {
+          if (isWatch(a) !== isWatch(b)) return isWatch(a) ? 1 : -1;
+          if (isMissing(a) !== isMissing(b)) return isMissing(a) ? 1 : -1;
+          if (state.sortKey === 'contrib') return (stats.contribMap.get(b.id) ?? -999) - (stats.contribMap.get(a.id) ?? -999);
+          const map = { weight: 'weight', nav: 'nav', d1: 'd1', w1: 'w1', m1: 'm1', ytd: 'ytd' };
+          const k = map[state.sortKey] || 'contrib';
+          return (Number(b[k]) ?? -999) - (Number(a[k]) ?? -999);
+        });
 
+        const commentCls = state.expandComments ? 'whitespace-normal break-words leading-snug text-[11px] text-slate-200' : 'truncate text-[11px] text-slate-200';
         tbody.innerHTML = rows.map((f) => {
-          const isSelected = f.id === state.selectedId;
-          const isCompared = state.compareIds.includes(f.id);
-          const isWatch = isWatchlistFund(f);
-          const missing = isMissingFund(f);
-          const pt = stats.contribMap.get(f.id);
-          const moodText = buildMoodText(f);
-
-          const fxSubHtml = (!missing && state.showFxBreakdown && f.fxMode !== 'none' && f.fx1d !== null && f.fx1d !== undefined)
-            ? `<div class="text-[10px] text-sky-300/90 font-mono leading-tight mt-0.5">為替${fmtPct(f.fx1d)}</div>`
-            : (!missing && state.showFxBreakdown && f.fxMode === 'none')
-              ? '<div class="text-[10px] text-slate-500 leading-tight mt-0.5">FX対象外</div>'
-              : '';
-
-          const fxTag = f.fxMode !== 'none'
-            ? '<span class="ml-1 px-1 py-0.2 rounded bg-sky-500/15 text-sky-300 text-[9px] font-mono align-middle">FX</span>'
+          const missing = isMissing(f), watch = isWatch(f), pt = stats.contribMap.get(f.id);
+          const mood = f.mood || (missing ? 'データ未取得' : '—');
+          const fxSub = !missing && state.showFxBreakdown
+            ? (f.fxMode !== 'none' && f.fx1d != null ? `<div class="text-[10px] text-sky-300/90 font-mono mt-0.5">為替${fmtPct(f.fx1d)}</div>` : '<div class="text-[10px] text-slate-500 mt-0.5">FX対象外</div>')
             : '';
-
-          const watchTag = isWatch
-            ? '<span class="ml-1 px-1.5 py-0.2 rounded bg-slate-700/80 border border-slate-600 text-slate-200 text-[9px] font-mono align-middle">監視</span>'
-            : '';
-
-          const weightLabelHtml = isWatch
-            ? '<span class="inline-flex items-center justify-end px-1.5 py-0.5 rounded bg-surface-950/70 border border-surface-800 text-slate-500 font-mono text-xs">0%</span>'
-            : `<span class="font-mono text-xs text-slate-200">${Number(f.weight).toFixed(1)}%</span>`;
-
           return `
-            <tr data-id="${f.id}" class="fund-row transition cursor-pointer ${isSelected ? 'bg-indigo-500/12' : isWatch ? 'bg-surface-950/40 hover:bg-surface-850/60' : 'hover:bg-surface-850/70'}">
-              <td class="py-2.5 pl-2.5 pr-1 text-center align-middle" onclick="event.stopPropagation()">
-                <input
-                  type="checkbox"
-                  class="compare-cb w-4 h-4 rounded accent-indigo-500 cursor-pointer"
-                  data-id="${f.id}"
-                  ${isCompared ? 'checked' : ''}
-                />
+            <tr data-id="${f.id}" class="fund-row transition cursor-pointer ${f.id === state.selectedId ? 'bg-indigo-500/12' : watch ? 'bg-surface-950/40 hover:bg-surface-850/60' : 'hover:bg-surface-850/70'}">
+              <td class="py-2.5 pl-2.5 pr-1 text-center" onclick="event.stopPropagation()">
+                <input type="checkbox" class="compare-cb w-4 h-4 rounded accent-indigo-500 cursor-pointer" data-id="${f.id}" ${state.compareIds.includes(f.id) ? 'checked' : ''} />
               </td>
-              <td class="py-2.5 px-2 align-middle overflow-hidden" title="${f.name}">
-                <div class="font-semibold text-white leading-snug truncate">
-                  <span>${f.shortName}</span>
-                  ${fxTag}
-                  ${watchTag}
-                </div>
-                <div class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">
-                  ${f.proxy} / ${f.fxMode === 'none' ? 'FX対象外' : f.fxMode}
-                </div>
+              <td class="py-2.5 px-2 overflow-hidden" title="${f.name}">
+                <div class="font-semibold text-white truncate">${f.shortName}${f.fxMode !== 'none' ? '<span class="ml-1 px-1 rounded bg-sky-500/15 text-sky-300 text-[9px] font-mono">FX</span>' : ''}${watch ? '<span class="ml-1 px-1.5 rounded bg-slate-700/80 border border-slate-600 text-slate-200 text-[9px] font-mono">監視</span>' : ''}</div>
+                <div class="text-[10px] text-slate-400 font-mono truncate">${f.proxy} / ${f.fxMode === 'none' ? 'FX対象外' : f.fxMode}</div>
               </td>
-              <td class="py-2.5 px-1.5 text-right align-middle whitespace-nowrap" title="${isWatch ? '監視枠（0%除外）' : `保有割合: ${Number(f.weight).toFixed(1)}%`}">
-                ${weightLabelHtml}
-              </td>
-              <td class="py-2.5 px-2 text-right align-middle font-mono text-slate-200 whitespace-nowrap">
-                ${fmtNav(f.nav)}
-              </td>
-              <td class="py-2.5 px-1.5 text-right align-middle">
-                <div class="inline-flex flex-col items-end">
-                  <span class="px-1.5 py-0.5 rounded-md font-mono font-semibold whitespace-nowrap ${heatClass1D(f)}">
-                    ${missing ? '未取得' : fmtPct(f.d1)}
-                  </span>
-                  ${fxSubHtml}
-                </div>
-              </td>
-              <td class="py-2.5 px-1.5 text-right align-middle font-mono font-semibold whitespace-nowrap ${pt === null ? 'text-slate-500' : deltaColorClass(pt)}">
-                ${fmtPt(pt)}
-              </td>
-              <td class="py-2.5 px-1.5 text-right align-middle font-mono whitespace-nowrap ${missing ? 'text-slate-500' : deltaColorClass(f.w1)}">
-                ${missing ? '—' : fmtPct(f.w1)}
-              </td>
-              <td class="py-2.5 px-1.5 text-right align-middle font-mono whitespace-nowrap ${missing ? 'text-slate-500' : deltaColorClass(f.m1)}">
-                ${missing ? '—' : fmtPct(f.m1)}
-              </td>
-              <td class="py-2.5 px-1.5 text-right align-middle font-mono whitespace-nowrap ${missing ? 'text-slate-500' : deltaColorClass(f.ytd)}">
-                ${missing ? '—' : fmtPct(f.ytd)}
-              </td>
-              <td class="py-2.5 px-1.5 text-center align-middle whitespace-nowrap">
-                ${freshnessBadgeHtml(f)}
-              </td>
-              <td class="py-2.5 pl-2.5 pr-4 align-middle" title="${moodText}">
-                <div class="${commentClass}">${moodText}</div>
-              </td>
-            </tr>
-          `;
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap font-mono text-xs ${watch ? 'text-slate-500' : 'text-slate-200'}">${watch ? '0%' : `${Number(f.weight).toFixed(1)}%`}</td>
+              <td class="py-2.5 px-2 text-right whitespace-nowrap font-mono text-slate-200">${fmtNav(f.nav)}</td>
+              <td class="py-2.5 px-1.5 text-right"><div class="inline-flex flex-col items-end"><span class="px-1.5 py-0.5 rounded-md font-mono font-semibold whitespace-nowrap ${heat1D(f)}">${missing ? '未取得' : fmtPct(f.d1)}</span>${fxSub}</div></td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap font-mono font-semibold ${deltaCls(pt)}">${fmtPt(pt)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap font-mono ${missing ? 'text-slate-500' : deltaCls(f.w1)}">${missing ? '—' : fmtPct(f.w1)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap font-mono ${missing ? 'text-slate-500' : deltaCls(f.m1)}">${missing ? '—' : fmtPct(f.m1)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap font-mono ${missing ? 'text-slate-500' : deltaCls(f.ytd)}">${missing ? '—' : fmtPct(f.ytd)}</td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${freshBadge(f)}</td>
+              <td class="py-2.5 pl-2.5 pr-4" title="${mood}"><div class="${commentCls}">${mood}</div></td>
+            </tr>`;
         }).join('');
 
-        tbody.querySelectorAll('.fund-row').forEach((tr) => {
-          tr.addEventListener('click', () => {
-            state.selectedId = tr.dataset.id;
-            renderAll();
-          });
-        });
-
-        tbody.querySelectorAll('.compare-cb').forEach((cb) => {
-          cb.addEventListener('change', () => {
-            const id = cb.dataset.id;
-            if (cb.checked) {
-              if (!state.compareIds.includes(id)) {
-                if (state.compareIds.length >= 5) state.compareIds.shift();
-                state.compareIds.push(id);
-              }
-            } else {
-              state.compareIds = state.compareIds.filter((x) => x !== id);
-            }
-            renderChart();
-          });
-        });
+        tbody.querySelectorAll('.fund-row').forEach((tr) => tr.addEventListener('click', () => { state.selectedId = tr.dataset.id; renderAll(); }));
+        tbody.querySelectorAll('.compare-cb').forEach((cb) => cb.addEventListener('change', () => {
+          const id = cb.dataset.id;
+          if (cb.checked) {
+            if (!state.compareIds.includes(id)) { if (state.compareIds.length >= 5) state.compareIds.shift(); state.compareIds.push(id); }
+          } else {
+            state.compareIds = state.compareIds.filter((x) => x !== id);
+          }
+          renderChart();
+        }));
       }
 
       function renderDetailPanel() {
-        const fund = state.funds.find((f) => f.id === state.selectedId) || state.funds[0];
-        if (!fund) return;
-        document.getElementById('detailTitle').textContent = fund.name;
-        document.getElementById('detailProxyBadge').textContent = `${fund.proxy}参照`;
-        document.getElementById('detailFreshnessBadge').outerHTML =
-          `<span id="detailFreshnessBadge">${freshnessBadgeHtml(fund)}</span>`;
-        document.getElementById('detailCommentary').textContent = buildMoodText(fund);
-        document.getElementById('detailWeight').textContent = isWatchlistFund(fund)
-          ? '保有割合: 0.0% (監視枠)'
-          : `保有割合: ${Number(fund.weight).toFixed(1)}%`;
-        document.getElementById('detailFxMode').textContent = `為替: ${fund.fxMode}${fund.fxPair ? ` (${fund.fxPair})` : ''}`;
-        document.getElementById('detailNav').textContent = `基準価額: ${fmtNav(fund.nav)}`;
+        const f = state.funds.find((x) => x.id === state.selectedId) || state.funds[0];
+        if (!f) return;
+        document.getElementById('detailTitle').textContent = f.name;
+        document.getElementById('detailProxyBadge').textContent = `${f.proxy}参照`;
+        document.getElementById('detailFreshnessBadge').outerHTML = `<span id="detailFreshnessBadge">${freshBadge(f)}</span>`;
+        document.getElementById('detailCommentary').textContent = f.mood || '—';
+        document.getElementById('detailWeight').textContent = isWatch(f) ? '保有割合: 0.0% (監視枠)' : `保有割合: ${Number(f.weight).toFixed(1)}%`;
+        document.getElementById('detailFxMode').textContent = `為替: ${f.fxMode}${f.fxPair ? ` (${f.fxPair})` : ''}`;
+        document.getElementById('detailNav').textContent = `基準価額: ${fmtNav(f.nav)}`;
       }
 
-      function getSeriesValues(fund) {
-        const hist = state.historySeries && state.historySeries[fund.id];
-        if (hist && Array.isArray(hist.dates) && Array.isArray(hist.nav_jpy) && hist.dates.length >= 2) {
-          const dates = hist.dates;
-          const navs = hist.nav_jpy;
-          const lastDate = String(dates[dates.length - 1] || '');
-          const yearPrefix = lastDate.slice(0, 4);
-
-          let startIdx = 0;
-          if (state.rangeKey === '1M') startIdx = Math.max(0, dates.length - 22);
-          else if (state.rangeKey === '3M') startIdx = Math.max(0, dates.length - 66);
-          else if (state.rangeKey === '1Y') startIdx = Math.max(0, dates.length - 250);
-          else if (state.rangeKey === '3Y') startIdx = Math.max(0, dates.length - 750);
-          else if (state.rangeKey === 'YTD') {
-            const idx = dates.findIndex((d) => String(d).startsWith(`${yearPrefix}-`));
-            startIdx = idx > 0 ? idx - 1 : (idx >= 0 ? idx : 0);
-          }
-
-          const pairs = [];
-          const len = Math.min(dates.length, navs.length);
-          for (let i = startIdx; i < len; i++) {
-            const v = Number(navs[i]);
-            if (Number.isFinite(v) && v > 0) {
-              pairs.push({ date: String(dates[i]), value: v });
-            }
-          }
-
-          if (pairs.length >= 2) {
-            const base = pairs[0].value;
-            return {
-              values: pairs.map((p) => (p.value / base) * 100),
-              dates: pairs.map((p) => p.date)
-            };
-          }
+      function getSeriesValues(f) {
+        const hist = state.historySeries?.[f.id];
+        if (!hist?.dates?.length || !hist?.nav_jpy?.length) return { values: [], dates: [] };
+        const { dates, nav_jpy: navs } = hist;
+        const yr = String(dates[dates.length - 1]).slice(0, 4);
+        const cuts = { '1M': dates.length - 22, '3M': dates.length - 66, '1Y': dates.length - 250, '3Y': dates.length - 750 };
+        let start = state.rangeKey === 'YTD' ? Math.max(0, dates.findIndex((d) => String(d).startsWith(`${yr}-`)) - 1) : Math.max(0, cuts[state.rangeKey] ?? 0);
+        const pairs = [];
+        for (let i = start; i < Math.min(dates.length, navs.length); i++) {
+          const v = Number(navs[i]);
+          if (Number.isFinite(v) && v > 0) pairs.push({ date: String(dates[i]), value: v });
         }
-
-        const seed = Array.isArray(fund.seriesSeed) ? fund.seriesSeed : [];
-        if (seed.length < 2) return { values: [], dates: [] };
-        const map = { '1M': 3, '3M': 5, YTD: seed.length, '1Y': seed.length, '3Y': seed.length, ALL: seed.length };
-        const count = Math.min(seed.length, map[state.rangeKey] || seed.length);
-        const sliced = seed.slice(seed.length - count);
-        const base = sliced[0] || 100;
-        return {
-          values: sliced.map((v) => (v / base) * 100),
-          dates: sliced.map((_, i) => `T${i + 1}`)
-        };
-      }
-
-      function formatAxisDate(dateStr, rangeKey) {
-        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '';
-        const [y, m, d] = dateStr.split('-');
-        if (rangeKey === '1M' || rangeKey === '3M' || rangeKey === 'YTD') return `${m}/${d}`;
-        return `${y.slice(2)}/${m}`;
+        if (pairs.length < 2) return { values: [], dates: [] };
+        const base = pairs[0].value;
+        return { values: pairs.map((p) => (p.value / base) * 100), dates: pairs.map((p) => p.date) };
       }
 
       function buildFixedWeightCompositeSeries() {
-        const activeFunds = state.funds.filter((f) => !isWatchlistFund(f) && (Number(f.weight) || 0) > 0);
-        if (activeFunds.length === 0) return null;
-
-        const seriesMap = new Map();
-        const dateSet = new Set();
-        let hasRealDates = false;
-
-        activeFunds.forEach((f) => {
+        const active = state.funds.filter((f) => !isWatch(f) && (Number(f.weight) || 0) > 0);
+        if (!active.length) return null;
+        const map = new Map(), dateSet = new Set();
+        for (const f of active) {
           const s = getSeriesValues(f);
-          if (!s.values || s.values.length < 2) return;
-          const byDate = new Map();
-          s.dates.forEach((d, i) => {
-            const v = Number(s.values[i]);
-            if (Number.isFinite(v) && v > 0) {
-              byDate.set(String(d), v);
-              dateSet.add(String(d));
-              if (!/^T\d+$/.test(String(d))) hasRealDates = true;
-            }
-          });
-          seriesMap.set(f.id, { weight: Number(f.weight) || 0, byDate });
-        });
-
-        const dates = Array.from(dateSet).sort();
-        if (dates.length < 2) return null;
-
-        const values = [100];
-        const usedDates = [dates[0]];
-
-        for (let i = 1; i < dates.length; i++) {
-          const prevDate = dates[i - 1];
-          const curDate = dates[i];
-          let weightedReturn = 0;
-          let activeWeightSum = 0;
-
-          activeFunds.forEach((f) => {
-            const entry = seriesMap.get(f.id);
-            if (!entry) return;
-            const vPrev = entry.byDate.get(prevDate);
-            const vCur = entry.byDate.get(curDate);
-            if (Number.isFinite(vPrev) && vPrev > 0 && Number.isFinite(vCur) && vCur > 0) {
-              const r = (vCur / vPrev) - 1;
-              weightedReturn += entry.weight * r;
-              activeWeightSum += entry.weight;
-            }
-          });
-
-          if (activeWeightSum > 0) {
-            const nextVal = values[values.length - 1] * (1 + weightedReturn / activeWeightSum);
-            values.push(nextVal);
-            usedDates.push(hasRealDates ? curDate : `T${usedDates.length + 1}`);
-          }
+          if (s.values.length < 2) continue;
+          const byDate = new Map(s.dates.map((d, i) => [d, Number(s.values[i])]));
+          dateSet.forEach((_) => {});
+          s.dates.forEach((d) => dateSet.add(d));
+          map.set(f.id, { w: Number(f.weight) || 0, byDate });
         }
-
-        if (values.length < 2) return null;
-        return {
-          id: '__COMPOSITE_FIXED__',
-          label: 'PF全体（固定比率）',
-          subLabel: '合成100%',
-          color: '#f8fafc',
-          strokeWidth: 3.2,
-          dashArray: '',
-          values,
-          dates: usedDates,
-          isComposite: true
-        };
+        const dates = [...dateSet].sort();
+        if (dates.length < 2) return null;
+        const values = [100], usedDates = [dates[0]];
+        for (let i = 1; i < dates.length; i++) {
+          let wr = 0, ws = 0;
+          for (const f of active) {
+            const m = map.get(f.id);
+            const vp = m?.byDate.get(dates[i - 1]), vc = m?.byDate.get(dates[i]);
+            if (vp > 0 && vc > 0) { wr += m.w * (vc / vp - 1); ws += m.w; }
+          }
+          if (ws > 0) { values.push(values.at(-1) * (1 + wr / ws)); usedDates.push(dates[i]); }
+        }
+        return values.length >= 2 ? { label: 'PF全体（固定比率）', subLabel: '合成100%', color: '#f8fafc', strokeWidth: 3.2, values, dates: usedDates, isComposite: true } : null;
       }
 
       function renderChart() {
-        const svg = document.getElementById('performanceChart');
-        const legend = document.getElementById('chartLegend');
-        const ids = state.compareIds.length > 0 ? state.compareIds : [state.selectedId];
+        const svg = document.getElementById('performanceChart'), legend = document.getElementById('chartLegend');
         const seriesList = [];
-
-        if (state.showComposite) {
-          const comp = buildFixedWeightCompositeSeries();
-          if (comp) seriesList.push(comp);
-        }
-
+        if (state.showComposite) { const c = buildFixedWeightCompositeSeries(); if (c) seriesList.push(c); }
         if (state.showAcwiBenchmark) {
-          const acwiFund = state.funds.find((item) => item.id === 'EMAXIS_SLIM_ACWI_TR');
-          if (acwiFund) {
-            const acwiSeries = getSeriesValues(acwiFund);
-            if (acwiSeries.values.length >= 2) {
-              seriesList.push({
-                id: acwiFund.id,
-                fund: acwiFund,
-                label: 'オルカン100%（参照）',
-                subLabel: 'BM',
-                color: '#38bdf8',
-                strokeWidth: 2.2,
-                dashArray: '5 4',
-                values: acwiSeries.values,
-                dates: acwiSeries.dates,
-                isBenchmark: true
-              });
-            }
-          }
+          const acwi = state.funds.find((f) => f.id === 'EMAXIS_SLIM_ACWI_TR');
+          const s = acwi && getSeriesValues(acwi);
+          if (s?.values.length >= 2) seriesList.push({ id: acwi.id, label: 'オルカン100%（参照）', subLabel: 'BM', color: '#38bdf8', strokeWidth: 2.2, dash: '5 4', values: s.values, dates: s.dates, isBenchmark: true });
         }
-
+        const ids = state.compareIds.length ? state.compareIds : [state.selectedId];
         ids.forEach((id, idx) => {
           if (state.showAcwiBenchmark && id === 'EMAXIS_SLIM_ACWI_TR') return;
-          const f = state.funds.find((item) => item.id === id);
-          if (!f) return;
-          const series = getSeriesValues(f);
-          if (series.values.length < 2) return;
-          seriesList.push({
-            id: f.id,
-            fund: f,
-            label: f.shortName,
-            subLabel: isWatchlistFund(f) ? '監視' : `${Number(f.weight).toFixed(0)}%`,
-            color: SERIES_COLORS[idx % SERIES_COLORS.length],
-            strokeWidth: 2.2,
-            dashArray: '',
-            values: series.values,
-            dates: series.dates
-          });
+          const f = state.funds.find((x) => x.id === id);
+          const s = f && getSeriesValues(f);
+          if (s?.values.length >= 2) seriesList.push({ id: f.id, label: f.shortName, subLabel: isWatch(f) ? '監視' : `${Number(f.weight).toFixed(0)}%`, color: SERIES_COLORS[idx % SERIES_COLORS.length], strokeWidth: 2.2, values: s.values, dates: s.dates });
         });
+        if (!seriesList.length) { svg.innerHTML = '<text x="320" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">比較銘柄を選択してください</text>'; legend.innerHTML = ''; return; }
 
-        if (seriesList.length === 0) {
-          svg.innerHTML = '<text x="320" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">比較銘柄を選択してください</text>';
-          legend.innerHTML = '';
-          return;
+        const W = 640, H = 310, pL = 48, pR = 18, pT = 18, pB = 34, pW = W - pL - pR, pH = H - pT - pB;
+        const vals = seriesList.flatMap((s) => s.values);
+        const minV = Math.floor(Math.min(...vals) * 0.96), maxV = Math.ceil(Math.max(...vals) * 1.03), span = Math.max(1, maxV - minV);
+        const xOf = (i, n) => pL + (n <= 1 ? 0 : (i / (n - 1)) * pW);
+        const yOf = (v) => pT + pH - ((v - minV) / span) * pH;
+
+        let g = '';
+        for (let t = 0; t <= 5; t++) {
+          const v = minV + (span * t) / 5, y = yOf(v);
+          g += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="#1e293b" stroke-dasharray="3 3" /><text x="${pL - 8}" y="${(y + 4).toFixed(1)}" fill="#64748b" font-size="11" text-anchor="end" font-family="monospace">${v.toFixed(0)}</text>`;
         }
-
-        const width = 640;
-        const height = 310;
-        const padL = 48;
-        const padR = 18;
-        const padT = 18;
-        const padB = 34;
-        const plotW = width - padL - padR;
-        const plotH = height - padT - padB;
-
-        const allVals = seriesList.flatMap((s) => s.values);
-        const minV = Math.floor(Math.min(...allVals) * 0.96);
-        const maxV = Math.ceil(Math.max(...allVals) * 1.03);
-        const span = Math.max(1, maxV - minV);
-
-        const toX = (i, total) => padL + (total <= 1 ? 0 : (i / (total - 1)) * plotW);
-        const toY = (v) => padT + plotH - ((v - minV) / span) * plotH;
-
-        let gridSvg = '';
-        const ticks = 5;
-        for (let t = 0; t <= ticks; t++) {
-          const val = minV + (span * t) / ticks;
-          const y = toY(val);
-          gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#1e293b" stroke-dasharray="3 3" />`;
-          gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#64748b" font-size="11" text-anchor="end" font-family="monospace">${val.toFixed(0)}</text>`;
-        }
-
-        const linesSvg = seriesList.map((s) => {
-          const pts = s.values.map((v, i) => `${toX(i, s.values.length).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
-          const dashAttr = s.dashArray ? ` stroke-dasharray="${s.dashArray}"` : '';
-          return `<polyline fill="none" stroke="${s.color}" stroke-width="${s.strokeWidth || 2.2}"${dashAttr} stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+        const lines = seriesList.map((s) => `<polyline fill="none" stroke="${s.color}" stroke-width="${s.strokeWidth}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''} stroke-linecap="round" stroke-linejoin="round" points="${s.values.map((v, i) => `${xOf(i, s.values.length).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ')}" />`).join('');
+        const axisDates = (seriesList.find((s) => s.isComposite) || seriesList[0]).dates;
+        const ticks = Math.min(5, axisDates.length);
+        const labels = Array.from({ length: ticks }, (_, i) => {
+          const idx = ticks === 1 ? 0 : Math.round((i / (ticks - 1)) * (axisDates.length - 1));
+          const [y, m, d] = String(axisDates[idx]).split('-');
+          const lbl = y && m && d ? (['1M', '3M', 'YTD'].includes(state.rangeKey) ? `${m}/${d}` : `${y.slice(2)}/${m}`) : axisDates[idx];
+          return `<text x="${xOf(idx, axisDates.length).toFixed(1)}" y="${H - 10}" fill="#64748b" font-size="11" text-anchor="${i === 0 ? 'start' : i === ticks - 1 ? 'end' : 'middle'}" font-family="monospace">${lbl}</text>`;
         }).join('');
+        svg.innerHTML = g + lines + labels;
 
-        const axisSource = seriesList.find((s) => s.isComposite && s.dates.length >= 2)
-          || seriesList.find((s) => s.id === state.selectedId && s.dates.length >= 2)
-          || seriesList.reduce((best, cur) => (cur.dates.length > best.dates.length ? cur : best), seriesList[0]);
-        const axisDates = axisSource.dates;
-        const tickCount = Math.min(5, axisDates.length);
-        const tickIndices = Array.from({ length: tickCount }, (_, i) =>
-          tickCount === 1 ? 0 : Math.round((i / (tickCount - 1)) * (axisDates.length - 1))
-        );
-
-        const xLabelsSvg = tickIndices.map((idx, i) => {
-          const x = toX(idx, axisDates.length);
-          const anchor = i === 0 ? 'start' : (i === tickCount - 1 ? 'end' : 'middle');
-          const label = formatAxisDate(axisDates[idx], state.rangeKey);
-          return `<text x="${x.toFixed(1)}" y="${height - 10}" fill="#64748b" font-size="11" text-anchor="${anchor}" font-family="monospace">${label}</text>`;
-        }).join('');
-
-        svg.innerHTML = gridSvg + linesSvg + xLabelsSvg;
-
-        const fmtDiff = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
-        const compSeries = seriesList.find((s) => s.isComposite);
-        const acwiSeries = seriesList.find((s) => s.isBenchmark);
-        const excessPct = (compSeries && acwiSeries)
-          ? (compSeries.values[compSeries.values.length - 1] - acwiSeries.values[acwiSeries.values.length - 1])
-          : null;
-
+        const comp = seriesList.find((s) => s.isComposite), acwi = seriesList.find((s) => s.isBenchmark);
+        const excess = comp && acwi ? comp.values.at(-1) - acwi.values.at(-1) : null;
         legend.innerHTML = seriesList.map((s) => {
-          const maxPct = Math.max(...s.values) - 100;
-          const minPct = Math.min(...s.values) - 100;
-          const latestPct = s.values[s.values.length - 1] - 100;
-          const extraHtml = (s.isComposite && excessPct !== null)
-            ? ` <span class="ml-1 ${excessPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">(対ACWI ${fmtDiff(excessPct)})</span>`
-            : '';
-
-          return `
-            <div class="w-full flex flex-wrap items-center justify-between gap-2 py-1 border-b border-surface-800/70 last:border-b-0">
-              <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
-                <span>${s.label} (${s.subLabel})</span>
-              </span>
-              <span class="font-mono text-[11px] tabular-nums text-slate-300">
-                最新 <span class="${latestPct >= 0 ? 'text-sky-300' : 'text-amber-300'} font-semibold">${fmtDiff(latestPct)}</span>${extraHtml} /
-                高 <span class="text-emerald-400">${fmtDiff(maxPct)}</span> /
-                安 <span class="text-rose-400">${fmtDiff(minPct)}</span>
-              </span>
-            </div>
-          `;
+          const latest = s.values.at(-1) - 100, hi = Math.max(...s.values) - 100, lo = Math.min(...s.values) - 100;
+          const extra = s.isComposite && excess != null ? ` <span class="ml-1 ${excess >= 0 ? 'text-emerald-300' : 'text-rose-300'}">(対ACWI ${fmtPct(excess)})</span>` : '';
+          return `<div class="w-full flex flex-wrap items-center justify-between gap-2 py-1 border-b border-surface-800/70 last:border-b-0"><span class="inline-flex items-center gap-1.5 text-slate-200 font-medium"><span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span><span>${s.label} (${s.subLabel})</span></span><span class="font-mono text-[11px] tabular-nums text-slate-300">最新 <span class="${latest >= 0 ? 'text-sky-300' : 'text-amber-300'} font-semibold">${fmtPct(latest)}</span>${extra} / 高 <span class="text-emerald-400">${fmtPct(hi)}</span> / 安 <span class="text-rose-400">${fmtPct(lo)}</span></span></div>`;
         }).join('');
       }
 
@@ -1484,226 +709,100 @@ index_composite
 
       async function reloadFromJson() {
         const btn = document.getElementById('reloadDataBtn');
-        const origText = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = '読込中...';
-
+        const orig = btn.textContent;
+        btn.disabled = true; btn.textContent = '読込中...';
         try {
-          if (window.location.protocol === 'file:') {
-            state.sourceLabel = '内蔵サンプルデータ（file:// 直開き）';
-            renderAll();
-            return;
-          }
-
           const res = await fetch('./data/latest.json', { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
+          const raw = data?.instruments;
+          const list = Array.isArray(raw) ? raw : raw ? Object.values(raw) : [];
+          if (!list.length) throw new Error('Empty instruments');
 
-          const rawInstruments = data && data.instruments;
-          const instrumentList = Array.isArray(rawInstruments)
-            ? rawInstruments
-            : (rawInstruments && typeof rawInstruments === 'object'
-                ? Object.values(rawInstruments)
-                : []);
-
-          if (!data || instrumentList.length === 0) {
-            throw new Error('Invalid JSON structure');
-          }
-
-          const baseById = new Map(BASE_CATALOG.map((item) => [item.id, item]));
-          const seenIds = new Set();
-
-          const merged = instrumentList.map((hit) => {
-            seenIds.add(hit.id);
-            const base = baseById.get(hit.id);
-            const isWatch = base
-              ? Boolean(base.watchlistOnly)
-              : Boolean(hit.watchlist_only || Number(hit.weight_pct || 0) === 0);
-
-            const hasNavOrD1 = hit.nav_jpy !== null && hit.nav_jpy !== undefined
-              || hit.return_1d_pct !== null && hit.return_1d_pct !== undefined;
-            const resolvedStatus = hit.status || (hasNavOrD1 ? 'ok' : 'missing');
-
-            const fxModeFromJson = hit.fx_mode || (base ? base.fxMode : 'none');
-            const fxPairFromJson = fxModeFromJson === 'none'
-              ? null
-              : (base?.fxPair || 'USDJPY');
-
+          state.funds = list.map((hit) => {
+            const watch = Boolean(hit.watchlist_only || WATCH_IDS.has(hit.id) || Number(hit.weight_pct ?? 0) === 0);
+            const hasVal = hit.nav_jpy != null || hit.return_1d_pct != null;
+            const status = hit.status || (hasVal ? 'ok' : 'missing');
+            const fxMode = hit.fx_mode || 'none';
             return {
-              id: hit.id,
-              name: hit.name || (base ? base.name : hit.id),
-              shortName: base ? base.shortName : (hit.name || hit.id),
-              weight: isWatch ? 0 : (hit.weight_pct ?? (base ? base.weight : 0)),
-              watchlistOnly: isWatch,
-              nav: hit.nav_jpy ?? null,
-              ytd: hit.return_ytd_pct ?? (base ? base.ytd : null),
-              m1: hit.return_1m_pct ?? (base ? base.m1 : null),
-              w1: hit.return_1w_pct ?? (base ? base.w1 : null),
-              d1: hit.return_1d_pct ?? null,
-              fx1d: hit.fx_impact_pct ?? (base ? base.fx1d : 0.0),
-              freshness: hit.freshness || (resolvedStatus === 'missing' ? '未取得' : 'D-0'),
-              status: resolvedStatus,
-              fxMode: fxModeFromJson,
-              fxPair: fxPairFromJson,
-              proxy: base ? base.proxy : (hit.mood_proxy?.symbol || '—'),
-              mood: hit.mood_comment || '',
-              detail: base ? base.detail : (hit.mood_comment || ''),
-              seriesSeed: base ? base.seriesSeed : [100, 101, 102, 103]
+              id: hit.id, name: hit.name || hit.id, shortName: SHORT_NAMES[hit.id] || hit.name || hit.id,
+              weight: watch ? 0 : Number(hit.weight_pct ?? 0), watchlistOnly: watch,
+              nav: hit.nav_jpy ?? null, ytd: hit.return_ytd_pct ?? null, m1: hit.return_1m_pct ?? null,
+              w1: hit.return_1w_pct ?? null, d1: hit.return_1d_pct ?? null, fx1d: hit.fx_impact_pct ?? 0,
+              freshness: hit.freshness || (status === 'missing' ? '未取得' : 'D-0'),
+              status, fxMode, fxPair: fxMode === 'none' ? null : 'USDJPY',
+              proxy: PROXIES[hit.id] || hit.mood_proxy?.symbol || '—', mood: hit.mood_comment || ''
             };
           });
+          state.aiSummary = data.ai_summary || null;
+          state.runMeta = data.run_meta || null;
 
-          BASE_CATALOG.forEach((base) => {
-            if (!seenIds.has(base.id)) {
-              merged.push(structuredClone(base));
+          const fx = data.fx || {};
+          const rate = Number(fx.rate ?? fx.usd_jpy ?? data.usd_jpy);
+          if (Number.isFinite(rate) && rate > 0) {
+            state.fxRate = `¥${rate.toFixed(2)}`;
+            const chg = fx.change_1d_pct == null || fx.change_1d_pct === '' ? NaN : Number(fx.change_1d_pct);
+            if (Number.isFinite(chg)) {
+              state.fxDelta = fmtPct(chg, 2);
+              state.fxDeltaClass = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
+            } else if (fx.stale || data.fx_fallback_warning) {
+              state.fxDelta = '前回値保持'; state.fxDeltaClass = 'text-amber-400 font-mono';
             }
-          });
-
-          state.funds = merged;
-          state.aiSummary = (data && data.ai_summary && typeof data.ai_summary === 'object')
-            ? data.ai_summary
-            : null;
-          state.runMeta = (data && data.run_meta && typeof data.run_meta === 'object')
-            ? data.run_meta
-            : null;
-
-          const fxObj = data.fx && typeof data.fx === 'object' ? data.fx : null;
-          const fxRateNum = Number(fxObj?.rate ?? fxObj?.usd_jpy ?? data.usd_jpy);
-          if (Number.isFinite(fxRateNum) && fxRateNum > 0) {
-            state.fxRate = `¥${fxRateNum.toFixed(2)}`;
-            const rawChg = fxObj?.change_1d_pct;
-            const fxChg = (rawChg === null || rawChg === undefined || rawChg === '')
-              ? NaN
-              : Number(rawChg);
-            if (Number.isFinite(fxChg)) {
-              const sign = fxChg > 0 ? '+' : '';
-              state.fxDelta = `${sign}${fxChg.toFixed(2)}%`;
-              state.fxDeltaClass = fxChg >= 0
-                ? 'text-emerald-400 font-mono'
-                : 'text-rose-400 font-mono';
-            } else if (fxObj?.stale || data.fx_fallback_warning) {
-              state.fxDelta = '前回値保持';
-              state.fxDeltaClass = 'text-amber-400 font-mono';
-            } else {
-              state.fxDelta = '—';
-              state.fxDeltaClass = 'text-slate-400 font-mono';
-            }
-            if (fxObj?.as_of) {
-             const mmdd = String(fxObj.as_of).slice(5).replace('-', '/');
-             state.fxDelta = `${state.fxDelta} (${mmdd}基準)`;
-            }
+            if (fx.as_of) state.fxDelta = `${state.fxDelta} (${String(fx.as_of).slice(5).replace('-', '/')}基準)`;
           }
 
-          const rawStamp = data.updated_at_jst || data.generated_at_utc || '';
-          state.lastUpdatedAt = rawStamp;
-          const formattedJst = formatTimestampJst(rawStamp);
-          if (formattedJst) {
-            state.asOf = formattedJst.slice(0, 10);
-            state.bannerMeta = formattedJst;
-          }
+          const stamp = data.updated_at_jst || data.generated_at_utc || '';
+          state.lastUpdatedAt = stamp;
+          const jst = formatJst(stamp);
+          if (jst) { state.asOf = jst.slice(0, 10); state.bannerMeta = jst; }
 
           try {
-            const histRes = await fetch('./data/history/series.json', { cache: 'no-store' });
-            if (histRes.ok) {
-              const histData = await histRes.json();
-              state.historySeries = (histData && typeof histData.instruments === 'object')
-                ? histData.instruments
-                : null;
-            }
-          } catch (_histErr) {
-            state.historySeries = null;
-          }
+            const hRes = await fetch('./data/history/series.json', { cache: 'no-store' });
+            if (hRes.ok) state.historySeries = (await hRes.json())?.instruments || null;
+          } catch { state.historySeries = null; }
 
-          state.sourceLabel = `./data/latest.json (最新読込・${state.funds.length}銘柄)`;
+          state.sourceLabel = `./data/latest.json (${state.funds.length}銘柄)`;
           renderAll();
-
-          const fxEl = document.getElementById('fxRateLabel');
-          if (fxEl && state.fxRate) fxEl.textContent = state.fxRate;
         } catch (err) {
-          console.warn('reloadFromJson fallback:', err);
-          state.sourceLabel = '内蔵サンプルデータ（latest.json 未検出・フォールバック）';
+          state.sourceLabel = `読込失敗 (${err.message})`;
           renderAll();
         } finally {
-          btn.disabled = false;
-          btn.textContent = origText;
+          btn.disabled = false; btn.textContent = orig;
         }
       }
 
       document.getElementById('reloadDataBtn').addEventListener('click', reloadFromJson);
+      document.getElementById('runStatusBadge').addEventListener('click', () => document.getElementById('runMetaDrawer').classList.toggle('hidden'));
+      document.getElementById('closeRunMetaBtn').addEventListener('click', () => document.getElementById('runMetaDrawer').classList.add('hidden'));
 
-      document.getElementById('runStatusBadge').addEventListener('click', () => {
-        document.getElementById('runMetaDrawer').classList.toggle('hidden');
-      });
-
-      document.getElementById('closeRunMetaBtn').addEventListener('click', () => {
-        document.getElementById('runMetaDrawer').classList.add('hidden');
-      });
-
-      document.getElementById('toneEntertainBtn').addEventListener('click', () => {
-        state.tone = 'entertain';
-        document.getElementById('toneEntertainBtn').className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold transition cursor-pointer';
-        document.getElementById('toneCoolBtn').className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
+      const setTone = (tone) => {
+        state.tone = tone;
+        document.getElementById('toneEntertainBtn').className = `px-3 py-1.5 rounded-lg transition cursor-pointer ${tone === 'entertain' ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`;
+        document.getElementById('toneCoolBtn').className = `px-3 py-1.5 rounded-lg transition cursor-pointer ${tone === 'cool' ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`;
         renderHeaderAndStats(computeStats());
-      });
+      };
+      document.getElementById('toneEntertainBtn').addEventListener('click', () => setTone('entertain'));
+      document.getElementById('toneCoolBtn').addEventListener('click', () => setTone('cool'));
 
-      document.getElementById('toneCoolBtn').addEventListener('click', () => {
-        state.tone = 'cool';
-        document.getElementById('toneCoolBtn').className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold transition cursor-pointer';
-        document.getElementById('toneEntertainBtn').className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
-        renderHeaderAndStats(computeStats());
-      });
+      document.getElementById('toggleCompositeBtn').addEventListener('click', (e) => { state.showComposite = !state.showComposite; e.currentTarget.textContent = `PF合成(固定): ${state.showComposite ? 'ON' : 'OFF'}`; renderChart(); });
+      document.getElementById('toggleAcwiBtn').addEventListener('click', (e) => { state.showAcwiBenchmark = !state.showAcwiBenchmark; e.currentTarget.textContent = `オルカン100%: ${state.showAcwiBenchmark ? 'ON' : 'OFF'}`; renderChart(); });
+      document.getElementById('toggleFxBreakdownBtn').addEventListener('click', (e) => { state.showFxBreakdown = !state.showFxBreakdown; e.currentTarget.textContent = `為替寄与内訳: ${state.showFxBreakdown ? 'ON' : 'OFF'}`; renderTable(computeStats()); });
+      document.getElementById('toggleCommentModeBtn').addEventListener('click', (e) => { state.expandComments = !state.expandComments; e.currentTarget.textContent = `コメント表示: ${state.expandComments ? '2行展開' : '1行省略'}`; renderTable(computeStats()); });
 
-      document.getElementById('toggleCompositeBtn').addEventListener('click', (e) => {
-        state.showComposite = !state.showComposite;
-        e.currentTarget.textContent = `PF合成(固定): ${state.showComposite ? 'ON' : 'OFF'}`;
-        renderChart();
-      });
-
-      document.getElementById('toggleAcwiBtn').addEventListener('click', (e) => {
-        state.showAcwiBenchmark = !state.showAcwiBenchmark;
-        e.currentTarget.textContent = `オルカン100%: ${state.showAcwiBenchmark ? 'ON' : 'OFF'}`;
-        renderChart();
-      });
-
-      document.getElementById('toggleFxBreakdownBtn').addEventListener('click', (e) => {
-        state.showFxBreakdown = !state.showFxBreakdown;
-        e.currentTarget.textContent = `為替寄与内訳: ${state.showFxBreakdown ? 'ON' : 'OFF'}`;
+      document.querySelectorAll('.sort-btn').forEach((btn) => btn.addEventListener('click', () => {
+        state.sortKey = btn.dataset.sort;
+        document.querySelectorAll('.sort-btn').forEach((b) => { b.className = `sort-btn px-2.5 py-1 rounded-md cursor-pointer ${b.dataset.sort === state.sortKey ? 'bg-indigo-600 text-white font-semibold' : 'bg-surface-850 text-slate-300 hover:text-white'}`; });
         renderTable(computeStats());
-      });
+      }));
 
-      document.getElementById('toggleCommentModeBtn').addEventListener('click', (e) => {
-        state.expandComments = !state.expandComments;
-        e.currentTarget.textContent = `コメント表示: ${state.expandComments ? '2行展開' : '1行省略'}`;
-        renderTable(computeStats());
-      });
-
-      document.querySelectorAll('.sort-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.sortKey = btn.dataset.sort;
-          document.querySelectorAll('.sort-btn').forEach((b) => {
-            b.className = b.dataset.sort === state.sortKey
-              ? 'sort-btn px-2.5 py-1 rounded-md bg-indigo-600 text-white font-semibold cursor-pointer'
-              : 'sort-btn px-2.5 py-1 rounded-md bg-surface-850 text-slate-300 hover:text-white cursor-pointer';
-          });
-          renderTable(computeStats());
-        });
-      });
-
-      document.querySelectorAll('.range-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.rangeKey = btn.dataset.range;
-          document.querySelectorAll('.range-btn').forEach((b) => {
-            b.className = b.dataset.range === state.rangeKey
-              ? 'range-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer'
-              : 'range-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer';
-          });
-          renderChart();
-        });
-      });
+      document.querySelectorAll('.range-btn').forEach((btn) => btn.addEventListener('click', () => {
+        state.rangeKey = btn.dataset.range;
+        document.querySelectorAll('.range-btn').forEach((b) => { b.className = `range-btn px-2.5 py-1 rounded-lg cursor-pointer ${b.dataset.range === state.rangeKey ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`; });
+        renderChart();
+      }));
 
       renderAll();
-      if (window.location.protocol !== 'file:') {
-        reloadFromJson();
-      }
+      if (window.location.protocol !== 'file:') reloadFromJson();
     })();
   </script>
 </body>
