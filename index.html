@@ -220,35 +220,6 @@
           </div>
         </div>
 
-        <!-- 分散チェッカー（テーマ比率 ＋ 荒れた日 ±Top3） -->
-        <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-5 shadow-lg space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-white">分散チェッカー</h2>
-            <span id="checkerWindowLabel" class="text-[11px] font-mono text-slate-400">直近1年 / 3件ずつ</span>
-          </div>
-
-          <!-- テーマ・地域比率 -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>テーマ・地域比率（本体比率ベース）</span>
-              <span id="checkerWeightSum" class="font-mono text-slate-300">100%</span>
-            </div>
-            <div id="themeStackedBar" class="h-3 w-full rounded-full overflow-hidden bg-surface-950 border border-surface-800 flex"></div>
-            <div id="themeLegend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300"></div>
-          </div>
-
-          <!-- 荒れた日 ワースト3 / ベスト3 -->
-          <div class="pt-3 border-t border-surface-800 grid grid-cols-1 gap-3">
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-semibold text-rose-300">下げた日 Top3（足を引っ張った銘柄）</div>
-              <div id="worstDaysList" class="space-y-1.5 text-[11px]"></div>
-            </div>
-            <div class="space-y-1.5 pt-2 border-t border-surface-800/70">
-              <div class="text-[11px] font-semibold text-emerald-300">上げた日 Top3（貢献した銘柄）</div>
-              <div id="bestDaysList" class="space-y-1.5 text-[11px]"></div>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- 右ペイン：相対パフォーマンス比較チャート ＋ 選択中銘柄詳細 ＋ リスクKPI -->
@@ -325,6 +296,36 @@
             <div class="text-[11px] text-slate-400">年率ボラティリティ</div>
             <div id="kpiVol" class="text-xl font-bold text-sky-300 mt-1 tabular-nums">19.7%</div>
             <div class="text-[10px] text-slate-500 mt-1">加重平均ベース</div>
+          </div>
+        </div>
+
+        <!-- 分散チェッカー（テーマ比率 ＋ 荒れた日 ±Top3） -->
+        <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-5 shadow-lg space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-white">分散チェッカー</h2>
+            <span id="checkerWindowLabel" class="text-[11px] font-mono text-slate-400">直近1年 / 3件ずつ</span>
+          </div>
+
+          <!-- テーマ・地域比率 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>テーマ・地域比率（本体比率ベース）</span>
+              <span id="checkerWeightSum" class="font-mono text-slate-300">100%</span>
+            </div>
+            <div id="themeStackedBar" class="h-3 w-full rounded-full overflow-hidden bg-surface-950 border border-surface-800 flex"></div>
+            <div id="themeLegend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300"></div>
+          </div>
+
+          <!-- 荒れた日 ワースト3 / ベスト3 -->
+          <div class="pt-3 border-t border-surface-800 grid grid-cols-1 gap-3">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-rose-300">下げた日 Top3（足を引っ張った銘柄）</div>
+              <div id="worstDaysList" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-surface-800/70">
+              <div class="text-[11px] font-semibold text-emerald-300">上げた日 Top3（貢献した銘柄）</div>
+              <div id="bestDaysList" class="space-y-1.5 text-[11px]"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -731,17 +732,17 @@
 
 
       const THEME_META = {
-        NISSAY_SOX_TR:          { label: '半導体',      color: '#38bdf8' },
-        NOMURA_GLOBAL_SEMI_TR: { label: '半導体',      color: '#38bdf8' },
-        EMAXIS_GLOBAL_SEMI:    { label: '半導体',      color: '#38bdf8' },
-        IFREE_FANG_PLUS:       { label: '米国大型/AI', color: '#818cf8' },
-        NISSAY_US_MEGA10:      { label: '米国大型/AI', color: '#818cf8' },
-        NZAM_SP500:            { label: '米国コア',    color: '#60a5fa' },
-        RAKUTEN_VTI:           { label: '米国コア',    color: '#60a5fa' },
-        EMAXIS_SLIM_ACWI_TR:   { label: '全世界',      color: '#34d399' },
-        ONE_HIGH_DIV_JP:       { label: '日本高配当',  color: '#fbbf24' },
-        SMT_HIGH_DIV_JP:       { label: '日本高配当',  color: '#fbbf24' },
-        BIGDATA_EM_SMALL:      { label: '新興国',      color: '#c084fc' },
+        NISSAY_SOX_TR:             { label: '半導体',      color: '#38bdf8' },
+        NOMURA_GLOBAL_SEMI_TR:    { label: '半導体',      color: '#38bdf8' },
+        EMAXIS_NIKKEI_SEMI_TR:     { label: '半導体',      color: '#38bdf8' },
+        IFREE_FANG_PLUS_TR:        { label: '米国大型/AI', color: '#818cf8' },
+        NISSAY_US_MEGA10_TR:       { label: '米国大型/AI', color: '#818cf8' },
+        NZAM_BETA_SP500_TR:        { label: '米国コア',    color: '#60a5fa' },
+        RAKUTEN_VTI_TR:            { label: '米国コア',    color: '#60a5fa' },
+        EMAXIS_SLIM_ACWI_TR:       { label: '全世界',      color: '#34d399' },
+        ONE_JP_DIV_SELECT_TR:      { label: '日本高配当',  color: '#fbbf24' },
+        SMT_JP_DIV_ARISTOCRATS_TR: { label: '日本高配当',  color: '#fbbf24' },
+        BIGDATA_EM_SMALL_TR:       { label: '新興国',      color: '#c084fc' },
       };
 
       function getSeriesPoints(hist) {
