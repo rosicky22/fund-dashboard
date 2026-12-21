@@ -803,7 +803,7 @@
 
         const formatPick = (list, dir) => list.map((row) => {
           const sorted = [...row.contribs].sort((a, b) => dir === 'worst' ? a.c - b.c : b.c - a.c);
-          const top = sorted.slice(0, 2).map((x) => `${x.name} ${fmtPct(x.c * 100, 1)}pt`).join(' / ');
+          const top = sorted.slice(0, 2).map((x) => `${x.name} ${fmtPt(x.c * 100)}`).join(' / ');
           return { date: row.date.slice(5).replace('-', '/'), pfPct: row.pfRet * 100, drivers: top };
         });
 
