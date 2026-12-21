@@ -219,6 +219,36 @@
             </table>
           </div>
         </div>
+
+        <!-- 分散チェッカー（テーマ比率 ＋ 荒れた日 ±Top3） -->
+        <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-5 shadow-lg space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-white">分散チェッカー</h2>
+            <span id="checkerWindowLabel" class="text-[11px] font-mono text-slate-400">直近1年 / 3件ずつ</span>
+          </div>
+
+          <!-- テーマ・地域比率 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>テーマ・地域比率（本体比率ベース）</span>
+              <span id="checkerWeightSum" class="font-mono text-slate-300">100%</span>
+            </div>
+            <div id="themeStackedBar" class="h-3 w-full rounded-full overflow-hidden bg-surface-950 border border-surface-800 flex"></div>
+            <div id="themeLegend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300"></div>
+          </div>
+
+          <!-- 荒れた日 ワースト3 / ベスト3 -->
+          <div class="pt-3 border-t border-surface-800 grid grid-cols-1 gap-3">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-rose-300">下げた日 Top3（足を引っ張った銘柄）</div>
+              <div id="worstDaysList" class="space-y-1.5 text-[11px]"></div>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-surface-800/70">
+              <div class="text-[11px] font-semibold text-emerald-300">上げた日 Top3（貢献した銘柄）</div>
+              <div id="bestDaysList" class="space-y-1.5 text-[11px]"></div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 右ペイン：相対パフォーマンス比較チャート ＋ 選択中銘柄詳細 ＋ リスクKPI -->
@@ -699,12 +729,143 @@
         }).join('');
       }
 
+
+      const THEME_META = {
+        NISSAY_SOX_TR:          { label: '半導体',      color: '#38bdf8' },
+        NOMURA_GLOBAL_SEMI_TR: { label: '半導体',      color: '#38bdf8' },
+        EMAXIS_GLOBAL_SEMI:    { label: '半導体',      color: '#38bdf8' },
+        IFREE_FANG_PLUS:       { label: '米国大型/AI', color: '#818cf8' },
+        NISSAY_US_MEGA10:      { label: '米国大型/AI', color: '#818cf8' },
+        NZAM_SP500:            { label: '米国コア',    color: '#60a5fa' },
+        RAKUTEN_VTI:           { label: '米国コア',    color: '#60a5fa' },
+        EMAXIS_SLIM_ACWI_TR:   { label: '全世界',      color: '#34d399' },
+        ONE_HIGH_DIV_JP:       { label: '日本高配当',  color: '#fbbf24' },
+        SMT_HIGH_DIV_JP:       { label: '日本高配当',  color: '#fbbf24' },
+        BIGDATA_EM_SMALL:      { label: '新興国',      color: '#c084fc' },
+      };
+
+      function getSeriesPoints(hist) {
+        if (!hist) return [];
+        if (Array.isArray(hist)) {
+          return hist.map((p) => ({ d: p.date || p.d, v: Number(p.value ?? p.nav ?? p.close) }))
+            .filter((p) => p.d && Number.isFinite(p.v) && p.v > 0);
+        }
+        if (Array.isArray(hist.dates) && Array.isArray(hist.values)) {
+          return hist.dates.map((d, i) => ({ d, v: Number(hist.values[i]) }))
+            .filter((p) => p.d && Number.isFinite(p.v) && p.v > 0);
+        }
+        return [];
+      }
+
+      function computeRoughDays(funds, historySeries, limit = 3, lookbackDays = 252) {
+        const active = funds.filter((f) => !f.watchlistOnly && Number(f.weight) > 0);
+        const totalW = active.reduce((s, f) => s + Number(f.weight), 0);
+        if (!active.length || totalW <= 0 || !historySeries) return { worst: [], best: [] };
+
+        const retMaps = new Map();
+        const dateSet = new Set();
+        for (const f of active) {
+          const pts = getSeriesPoints(historySeries[f.id]);
+          const map = new Map();
+          for (let i = 1; i < pts.length; i++) {
+            const r = (pts[i].v / pts[i - 1].v) - 1;
+            if (Number.isFinite(r)) {
+              map.set(pts[i].d, r);
+              dateSet.add(pts[i].d);
+            }
+          }
+          retMaps.set(f.id, map);
+        }
+
+        const dates = Array.from(dateSet).sort().slice(-lookbackDays);
+        const daily = [];
+
+        for (const d of dates) {
+          let pfRet = 0;
+          let usedW = 0;
+          const contribs = [];
+          for (const f of active) {
+            const r = retMaps.get(f.id)?.get(d);
+            if (r == null) continue;
+            const w = Number(f.weight) / totalW;
+            const c = w * r;
+            pfRet += c;
+            usedW += w;
+            contribs.push({ name: f.shortName || f.name, c });
+          }
+          if (usedW < 0.5) continue;
+          daily.push({ date: d, pfRet, contribs });
+        }
+
+        if (!daily.length) return { worst: [], best: [] };
+
+        const formatPick = (list, dir) => list.map((row) => {
+          const sorted = [...row.contribs].sort((a, b) => dir === 'worst' ? a.c - b.c : b.c - a.c);
+          const top = sorted.slice(0, 2).map((x) => `${x.name} ${fmtPct(x.c * 100, 1)}pt`).join(' / ');
+          return { date: row.date.slice(5).replace('-', '/'), pfPct: row.pfRet * 100, drivers: top };
+        });
+
+        const worst = formatPick([...daily].sort((a, b) => a.pfRet - b.pfRet).slice(0, limit), 'worst');
+        const best  = formatPick([...daily].sort((a, b) => b.pfRet - a.pfRet).slice(0, limit), 'best');
+        return { worst, best };
+      }
+
+      function renderDiversificationChecker() {
+        const active = state.funds.filter((f) => !f.watchlistOnly && Number(f.weight) > 0);
+        const totalW = active.reduce((s, f) => s + Number(f.weight), 0);
+
+        const themeTotals = new Map();
+        for (const f of active) {
+          const meta = THEME_META[f.id] || { label: 'その他', color: '#94a3b8' };
+          const cur = themeTotals.get(meta.label) || { label: meta.label, color: meta.color, w: 0 };
+          cur.w += Number(f.weight);
+          themeTotals.set(meta.label, cur);
+        }
+        const themes = Array.from(themeTotals.values()).sort((a, b) => b.w - a.w);
+        const sumEl = document.getElementById('checkerWeightSum');
+        if (sumEl) sumEl.textContent = `${totalW.toFixed(0)}%`;
+
+        const barEl = document.getElementById('themeStackedBar');
+        const legEl = document.getElementById('themeLegend');
+        if (barEl && legEl) {
+          const denom = totalW > 0 ? totalW : 100;
+          barEl.innerHTML = themes.map((t) =>
+            `<div style="width:${(t.w / denom) * 100}%;background:${t.color}" title="${t.label}: ${t.w.toFixed(1)}%"></div>`
+          ).join('');
+          legEl.innerHTML = themes.map((t) =>
+            `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${t.color}"></span>${t.label} <strong class="font-mono text-white">${t.w.toFixed(0)}%</strong></span>`
+          ).join('');
+        }
+
+        const { worst, best } = computeRoughDays(state.funds, state.historySeries, 3, 252);
+        const renderRows = (elId, items, isWorst) => {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          if (!items.length) {
+            el.innerHTML = '<div class="text-slate-500">履歴データ（series.json）取得後に表示されます</div>';
+            return;
+          }
+          el.innerHTML = items.map((it) => `
+            <div class="flex items-baseline justify-between gap-2 rounded-lg bg-surface-950/70 border border-surface-800/80 px-2.5 py-1.5">
+              <div class="min-w-0">
+                <span class="font-mono text-slate-300 mr-1.5">${it.date}</span>
+                <span class="text-slate-400 truncate">${it.drivers}</span>
+              </div>
+              <span class="font-mono font-semibold shrink-0 ${isWorst ? 'text-rose-400' : 'text-emerald-400'}">${fmtPct(it.pfPct, 1)}</span>
+            </div>
+          `).join('');
+        };
+        renderRows('worstDaysList', worst, true);
+        renderRows('bestDaysList', best, false);
+      }
+
       function renderAll() {
         const stats = computeStats();
         renderHeaderAndStats(stats);
         renderTable(stats);
         renderDetailPanel();
         renderChart();
+        renderDiversificationChecker();
       }
 
       async function reloadFromJson() {
@@ -741,26 +902,14 @@
           const rate = Number(fx.rate ?? fx.usd_jpy ?? data.usd_jpy);
           if (Number.isFinite(rate) && rate > 0) {
             state.fxRate = `¥${rate.toFixed(2)}`;
-          
             const chg = fx.change_1d_pct == null || fx.change_1d_pct === '' ? NaN : Number(fx.change_1d_pct);
-            let deltaText = '—';
-            let deltaClass = 'text-slate-400 font-mono';
-          
             if (Number.isFinite(chg)) {
-              deltaText = fmtPct(chg, 2);
-              deltaClass = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
+              state.fxDelta = fmtPct(chg, 2);
+              state.fxDeltaClass = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
             } else if (fx.stale || data.fx_fallback_warning) {
-              deltaText = '前回値保持';
-              deltaClass = 'text-amber-400 font-mono';
+              state.fxDelta = '前回値保持'; state.fxDeltaClass = 'text-amber-400 font-mono';
             }
-          
-            if (fx.as_of) {
-              const mmdd = String(fx.as_of).slice(5).replace('-', '/');
-              deltaText = `${deltaText} (${mmdd}基準)`;
-            }
-          
-            state.fxDelta = deltaText;
-            state.fxDeltaClass = deltaClass;
+            if (fx.as_of) state.fxDelta = `${state.fxDelta} (${String(fx.as_of).slice(5).replace('-', '/')}基準)`;
           }
 
           const stamp = data.updated_at_jst || data.generated_at_utc || '';
