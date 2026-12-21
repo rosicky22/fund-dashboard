@@ -741,14 +741,26 @@
           const rate = Number(fx.rate ?? fx.usd_jpy ?? data.usd_jpy);
           if (Number.isFinite(rate) && rate > 0) {
             state.fxRate = `¥${rate.toFixed(2)}`;
+          
             const chg = fx.change_1d_pct == null || fx.change_1d_pct === '' ? NaN : Number(fx.change_1d_pct);
+            let deltaText = '—';
+            let deltaClass = 'text-slate-400 font-mono';
+          
             if (Number.isFinite(chg)) {
-              state.fxDelta = fmtPct(chg, 2);
-              state.fxDeltaClass = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
+              deltaText = fmtPct(chg, 2);
+              deltaClass = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
             } else if (fx.stale || data.fx_fallback_warning) {
-              state.fxDelta = '前回値保持'; state.fxDeltaClass = 'text-amber-400 font-mono';
+              deltaText = '前回値保持';
+              deltaClass = 'text-amber-400 font-mono';
             }
-            if (fx.as_of) state.fxDelta = `${state.fxDelta} (${String(fx.as_of).slice(5).replace('-', '/')}基準)`;
+          
+            if (fx.as_of) {
+              const mmdd = String(fx.as_of).slice(5).replace('-', '/');
+              deltaText = `${deltaText} (${mmdd}基準)`;
+            }
+          
+            state.fxDelta = deltaText;
+            state.fxDeltaClass = deltaClass;
           }
 
           const stamp = data.updated_at_jst || data.generated_at_utc || '';
