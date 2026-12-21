@@ -1,3 +1,14 @@
+
+
+
+
+とましゅろしつき
+
+
+index_composite
+
+エクスポート
+
 <!DOCTYPE html>
 <html lang="ja" class="dark">
 <head>
@@ -226,8 +237,16 @@
         <!-- 相対パフォーマンス比較（100基準・円建て） -->
         <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-5 shadow-lg space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="min-w-0">
+            <div class="min-w-0 space-y-1.5">
               <h2 class="text-sm font-bold text-white">相対パフォーマンス比較（100基準・円建て）</h2>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button id="toggleCompositeBtn" type="button" class="px-2 py-0.5 rounded-md bg-white/15 border border-white/40 text-white font-semibold cursor-pointer">
+                  PF合成(固定): ON
+                </button>
+                <button id="toggleAcwiBtn" type="button" class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/40 text-sky-200 font-semibold cursor-pointer">
+                  オルカン100%: ON
+                </button>
+              </div>
             </div>
 
             <div id="rangeButtons" class="inline-flex rounded-xl bg-surface-950 p-1 border border-surface-800 text-[11px] shrink-0">
@@ -634,6 +653,8 @@
         sortKey: 'contrib',
         rangeKey: 'YTD',
         tone: 'entertain',
+        showComposite: true,
+        showAcwiBenchmark: true,
         showFxBreakdown: true,
         expandComments: true,
         asOf: '2026-12-19',
@@ -1247,24 +1268,124 @@
         return `${y.slice(2)}/${m}`;
       }
 
+      function buildFixedWeightCompositeSeries() {
+        const activeFunds = state.funds.filter((f) => !isWatchlistFund(f) && (Number(f.weight) || 0) > 0);
+        if (activeFunds.length === 0) return null;
+
+        const seriesMap = new Map();
+        const dateSet = new Set();
+        let hasRealDates = false;
+
+        activeFunds.forEach((f) => {
+          const s = getSeriesValues(f);
+          if (!s.values || s.values.length < 2) return;
+          const byDate = new Map();
+          s.dates.forEach((d, i) => {
+            const v = Number(s.values[i]);
+            if (Number.isFinite(v) && v > 0) {
+              byDate.set(String(d), v);
+              dateSet.add(String(d));
+              if (!/^T\d+$/.test(String(d))) hasRealDates = true;
+            }
+          });
+          seriesMap.set(f.id, { weight: Number(f.weight) || 0, byDate });
+        });
+
+        const dates = Array.from(dateSet).sort();
+        if (dates.length < 2) return null;
+
+        const values = [100];
+        const usedDates = [dates[0]];
+
+        for (let i = 1; i < dates.length; i++) {
+          const prevDate = dates[i - 1];
+          const curDate = dates[i];
+          let weightedReturn = 0;
+          let activeWeightSum = 0;
+
+          activeFunds.forEach((f) => {
+            const entry = seriesMap.get(f.id);
+            if (!entry) return;
+            const vPrev = entry.byDate.get(prevDate);
+            const vCur = entry.byDate.get(curDate);
+            if (Number.isFinite(vPrev) && vPrev > 0 && Number.isFinite(vCur) && vCur > 0) {
+              const r = (vCur / vPrev) - 1;
+              weightedReturn += entry.weight * r;
+              activeWeightSum += entry.weight;
+            }
+          });
+
+          if (activeWeightSum > 0) {
+            const nextVal = values[values.length - 1] * (1 + weightedReturn / activeWeightSum);
+            values.push(nextVal);
+            usedDates.push(hasRealDates ? curDate : `T${usedDates.length + 1}`);
+          }
+        }
+
+        if (values.length < 2) return null;
+        return {
+          id: '__COMPOSITE_FIXED__',
+          label: 'PF全体（固定比率）',
+          subLabel: '合成100%',
+          color: '#f8fafc',
+          strokeWidth: 3.2,
+          dashArray: '',
+          values,
+          dates: usedDates,
+          isComposite: true
+        };
+      }
+
       function renderChart() {
         const svg = document.getElementById('performanceChart');
         const legend = document.getElementById('chartLegend');
         const ids = state.compareIds.length > 0 ? state.compareIds : [state.selectedId];
-        const seriesList = ids
-          .map((id, idx) => {
-            const f = state.funds.find((item) => item.id === id);
-            if (!f) return null;
-            const series = getSeriesValues(f);
-            if (series.values.length < 2) return null;
-            return {
-              fund: f,
-              color: SERIES_COLORS[idx % SERIES_COLORS.length],
-              values: series.values,
-              dates: series.dates
-            };
-          })
-          .filter(Boolean);
+        const seriesList = [];
+
+        if (state.showComposite) {
+          const comp = buildFixedWeightCompositeSeries();
+          if (comp) seriesList.push(comp);
+        }
+
+        if (state.showAcwiBenchmark) {
+          const acwiFund = state.funds.find((item) => item.id === 'EMAXIS_SLIM_ACWI_TR');
+          if (acwiFund) {
+            const acwiSeries = getSeriesValues(acwiFund);
+            if (acwiSeries.values.length >= 2) {
+              seriesList.push({
+                id: acwiFund.id,
+                fund: acwiFund,
+                label: 'オルカン100%（参照）',
+                subLabel: 'BM',
+                color: '#38bdf8',
+                strokeWidth: 2.2,
+                dashArray: '5 4',
+                values: acwiSeries.values,
+                dates: acwiSeries.dates,
+                isBenchmark: true
+              });
+            }
+          }
+        }
+
+        ids.forEach((id, idx) => {
+          if (state.showAcwiBenchmark && id === 'EMAXIS_SLIM_ACWI_TR') return;
+          const f = state.funds.find((item) => item.id === id);
+          if (!f) return;
+          const series = getSeriesValues(f);
+          if (series.values.length < 2) return;
+          seriesList.push({
+            id: f.id,
+            fund: f,
+            label: f.shortName,
+            subLabel: isWatchlistFund(f) ? '監視' : `${Number(f.weight).toFixed(0)}%`,
+            color: SERIES_COLORS[idx % SERIES_COLORS.length],
+            strokeWidth: 2.2,
+            dashArray: '',
+            values: series.values,
+            dates: series.dates
+          });
+        });
 
         if (seriesList.length === 0) {
           svg.innerHTML = '<text x="320" y="155" fill="#94a3b8" text-anchor="middle" font-size="14">比較銘柄を選択してください</text>';
@@ -1300,10 +1421,12 @@
 
         const linesSvg = seriesList.map((s) => {
           const pts = s.values.map((v, i) => `${toX(i, s.values.length).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
-          return `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+          const dashAttr = s.dashArray ? ` stroke-dasharray="${s.dashArray}"` : '';
+          return `<polyline fill="none" stroke="${s.color}" stroke-width="${s.strokeWidth || 2.2}"${dashAttr} stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
         }).join('');
 
-        const axisSource = seriesList.find((s) => s.fund.id === state.selectedId && s.dates.length >= 2)
+        const axisSource = seriesList.find((s) => s.isComposite && s.dates.length >= 2)
+          || seriesList.find((s) => s.id === state.selectedId && s.dates.length >= 2)
           || seriesList.reduce((best, cur) => (cur.dates.length > best.dates.length ? cur : best), seriesList[0]);
         const axisDates = axisSource.dates;
         const tickCount = Math.min(5, axisDates.length);
@@ -1321,21 +1444,28 @@
         svg.innerHTML = gridSvg + linesSvg + xLabelsSvg;
 
         const fmtDiff = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
+        const compSeries = seriesList.find((s) => s.isComposite);
+        const acwiSeries = seriesList.find((s) => s.isBenchmark);
+        const excessPct = (compSeries && acwiSeries)
+          ? (compSeries.values[compSeries.values.length - 1] - acwiSeries.values[acwiSeries.values.length - 1])
+          : null;
 
         legend.innerHTML = seriesList.map((s) => {
           const maxPct = Math.max(...s.values) - 100;
           const minPct = Math.min(...s.values) - 100;
           const latestPct = s.values[s.values.length - 1] - 100;
-          const weightText = isWatchlistFund(s.fund) ? '監視' : `${Number(s.fund.weight).toFixed(0)}%`;
+          const extraHtml = (s.isComposite && excessPct !== null)
+            ? ` <span class="ml-1 ${excessPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">(対ACWI ${fmtDiff(excessPct)})</span>`
+            : '';
 
           return `
             <div class="w-full flex flex-wrap items-center justify-between gap-2 py-1 border-b border-surface-800/70 last:border-b-0">
               <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
-                <span>${s.fund.shortName} (${weightText})</span>
+                <span>${s.label} (${s.subLabel})</span>
               </span>
               <span class="font-mono text-[11px] tabular-nums text-slate-300">
-                最新 <span class="${latestPct >= 0 ? 'text-sky-300' : 'text-amber-300'} font-semibold">${fmtDiff(latestPct)}</span> /
+                最新 <span class="${latestPct >= 0 ? 'text-sky-300' : 'text-amber-300'} font-semibold">${fmtDiff(latestPct)}</span>${extraHtml} /
                 高 <span class="text-emerald-400">${fmtDiff(maxPct)}</span> /
                 安 <span class="text-rose-400">${fmtDiff(minPct)}</span>
               </span>
@@ -1520,6 +1650,18 @@
         document.getElementById('toneCoolBtn').className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold transition cursor-pointer';
         document.getElementById('toneEntertainBtn').className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer';
         renderHeaderAndStats(computeStats());
+      });
+
+      document.getElementById('toggleCompositeBtn').addEventListener('click', (e) => {
+        state.showComposite = !state.showComposite;
+        e.currentTarget.textContent = `PF合成(固定): ${state.showComposite ? 'ON' : 'OFF'}`;
+        renderChart();
+      });
+
+      document.getElementById('toggleAcwiBtn').addEventListener('click', (e) => {
+        state.showAcwiBenchmark = !state.showAcwiBenchmark;
+        e.currentTarget.textContent = `オルカン100%: ${state.showAcwiBenchmark ? 'ON' : 'OFF'}`;
+        renderChart();
       });
 
       document.getElementById('toggleFxBreakdownBtn').addEventListener('click', (e) => {
