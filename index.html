@@ -748,14 +748,12 @@
       function getSeriesPoints(hist) {
         if (!hist) return [];
         if (Array.isArray(hist)) {
-          return hist
-            .map((p) => ({ d: p.date || p.d, v: Number(p.nav_jpy ?? p.value ?? p.nav ?? p.close) }))
+          return hist.map((p) => ({ d: p.date || p.d, v: Number(p.nav_jpy ?? p.value ?? p.nav ?? p.close) }))
             .filter((p) => p.d && Number.isFinite(p.v) && p.v > 0);
         }
         const seriesArr = Array.isArray(hist.nav_jpy) ? hist.nav_jpy : hist.values;
         if (Array.isArray(hist.dates) && Array.isArray(seriesArr)) {
-          return hist.dates
-            .map((d, i) => ({ d, v: Number(seriesArr[i]) }))
+          return hist.dates.map((d, i) => ({ d, v: Number(seriesArr[i]) }))
             .filter((p) => p.d && Number.isFinite(p.v) && p.v > 0);
         }
         return [];
@@ -846,7 +844,7 @@
           const el = document.getElementById(elId);
           if (!el) return;
           if (!items.length) {
-            el.innerHTML = '<div class="text-slate-500">履歴データ（series.json）取得後に表示されます</div>';
+            el.innerHTML = '<div class="text-slate-500">履歴データ不足（series.json の日付・銘柄IDを確認）</div>';
             return;
           }
           el.innerHTML = items.map((it) => `
@@ -907,13 +905,18 @@
           if (Number.isFinite(rate) && rate > 0) {
             state.fxRate = `¥${rate.toFixed(2)}`;
             const chg = fx.change_1d_pct == null || fx.change_1d_pct === '' ? NaN : Number(fx.change_1d_pct);
+            let baseDelta = '—';
+            let baseCls = 'text-slate-400 font-mono';
             if (Number.isFinite(chg)) {
-              state.fxDelta = fmtPct(chg, 2);
-              state.fxDeltaClass = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
+              baseDelta = fmtPct(chg, 2);
+              baseCls = chg >= 0 ? 'text-emerald-400 font-mono' : 'text-rose-400 font-mono';
             } else if (fx.stale || data.fx_fallback_warning) {
-              state.fxDelta = '前回値保持'; state.fxDeltaClass = 'text-amber-400 font-mono';
+              baseDelta = '前回値保持';
+              baseCls = 'text-amber-400 font-mono';
             }
-            if (fx.as_of) state.fxDelta = `${state.fxDelta} (${String(fx.as_of).slice(5).replace('-', '/')}基準)`;
+            const asOfTag = fx.as_of ? ` (${String(fx.as_of).slice(5).replace('-', '/')}基準)` : '';
+            state.fxDelta = `${baseDelta}${asOfTag}`;
+            state.fxDeltaClass = baseCls;
           }
 
           const stamp = data.updated_at_jst || data.generated_at_utc || '';
