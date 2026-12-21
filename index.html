@@ -748,11 +748,14 @@
       function getSeriesPoints(hist) {
         if (!hist) return [];
         if (Array.isArray(hist)) {
-          return hist.map((p) => ({ d: p.date || p.d, v: Number(p.value ?? p.nav ?? p.close) }))
+          return hist
+            .map((p) => ({ d: p.date || p.d, v: Number(p.nav_jpy ?? p.value ?? p.nav ?? p.close) }))
             .filter((p) => p.d && Number.isFinite(p.v) && p.v > 0);
         }
-        if (Array.isArray(hist.dates) && Array.isArray(hist.values)) {
-          return hist.dates.map((d, i) => ({ d, v: Number(hist.values[i]) }))
+        const seriesArr = Array.isArray(hist.nav_jpy) ? hist.nav_jpy : hist.values;
+        if (Array.isArray(hist.dates) && Array.isArray(seriesArr)) {
+          return hist.dates
+            .map((d, i) => ({ d, v: Number(seriesArr[i]) }))
             .filter((p) => p.d && Number.isFinite(p.v) && p.v > 0);
         }
         return [];
