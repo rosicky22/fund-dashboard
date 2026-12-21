@@ -280,22 +280,35 @@
           </div>
         </div>
 
-        <!-- リスクKPIカード（3枚） -->
-        <div class="grid grid-cols-3 gap-3">
-          <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 shadow">
-            <div class="text-[11px] text-slate-400">加重 YTD</div>
-            <div id="kpiWeightedYtd" class="text-xl font-bold text-emerald-400 mt-1 tabular-nums">+24.0%</div>
-            <div class="text-[10px] text-slate-500 mt-1">確定銘柄の保有割合ベース</div>
+        <!-- リスクKPIカード（3枚＋PF/選択銘柄トグル） -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span id="riskScopeLabel" class="text-[11px] text-slate-400">リスク指標対象: PF全体（YTD）</span>
+            <div class="inline-flex rounded-lg bg-surface-900 p-0.5 border border-surface-700/80 text-[11px]">
+              <button id="riskScopePortfolioBtn" type="button" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white font-semibold transition cursor-pointer">
+                PF全体
+              </button>
+              <button id="riskScopeSelectedBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition cursor-pointer">
+                選択銘柄
+              </button>
+            </div>
           </div>
-          <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 shadow">
-            <div class="text-[11px] text-slate-400">最大ドローダウン</div>
-            <div id="kpiMaxDd" class="text-xl font-bold text-amber-300 mt-1 tabular-nums">-12.3%</div>
-            <div class="text-[10px] text-slate-500 mt-1">加重平均ベース</div>
-          </div>
-          <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 shadow">
-            <div class="text-[11px] text-slate-400">年率ボラティリティ</div>
-            <div id="kpiVol" class="text-xl font-bold text-sky-300 mt-1 tabular-nums">19.7%</div>
-            <div class="text-[10px] text-slate-500 mt-1">加重平均ベース</div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 shadow">
+              <div id="kpiYtdLabel" class="text-[11px] text-slate-400">加重 YTD</div>
+              <div id="kpiWeightedYtd" class="text-xl font-bold text-emerald-400 mt-1 tabular-nums">+24.0%</div>
+              <div id="kpiYtdSub" class="text-[10px] text-slate-500 mt-1">確定銘柄の保有割合ベース</div>
+            </div>
+            <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 shadow">
+              <div class="text-[11px] text-slate-400">最大ドローダウン</div>
+              <div id="kpiMaxDd" class="text-xl font-bold text-amber-300 mt-1 tabular-nums">—</div>
+              <div id="kpiMaxDdSub" class="text-[10px] text-slate-500 mt-1">PF合成（YTD）ベース</div>
+            </div>
+            <div class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 shadow">
+              <div class="text-[11px] text-slate-400">年率ボラティリティ</div>
+              <div id="kpiVol" class="text-xl font-bold text-sky-300 mt-1 tabular-nums">—</div>
+              <div id="kpiVolSub" class="text-[10px] text-slate-500 mt-1">PF合成（YTD）ベース</div>
+            </div>
           </div>
         </div>
 
@@ -381,6 +394,7 @@
         showAcwiBenchmark: true,
         showFxBreakdown: true,
         expandComments: true,
+        riskScope: 'portfolio',
         asOf: '—',
         fxRate: '—',
         fxDelta: '—',
@@ -509,6 +523,25 @@
         drawer.dataset.noop = '1';
       }
 
+      function calcRiskMetricsFromSeries(values) {
+        if (!Array.isArray(values) || values.length < 3) return { maxDd: null, vol: null };
+        let peak = values[0];
+        let maxDd = 0;
+        for (const v of values) {
+          if (v > peak) peak = v;
+          const dd = (v / peak - 1) * 100;
+          if (dd < maxDd) maxDd = dd;
+        }
+        const rets = [];
+        for (let i = 1; i < values.length; i++) {
+          if (values[i - 1] > 0 && values[i] > 0) rets.push(values[i] / values[i - 1] - 1);
+        }
+        if (rets.length < 2) return { maxDd, vol: null };
+        const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
+        const variance = rets.reduce((a, r) => a + (r - mean) ** 2, 0) / (rets.length - 1);
+        return { maxDd, vol: Math.sqrt(variance * 252) * 100 };
+      }
+
       function renderHeaderAndStats(stats) {
         document.getElementById('asOfLabel').textContent = state.asOf;
         document.getElementById('fxRateLabel').textContent = state.fxRate;
@@ -567,11 +600,28 @@
           contribCard('最大マイナス寄与', stats.maxNeg, 'text-rose-400') +
           kpi('為替寄与 (1D)', fmtPct(stats.weightedFx1d), 'text-sky-300');
 
+        const selectedFund = state.funds.find((x) => x.id === state.selectedId) || state.funds[0];
+        const isSelectedScope = state.riskScope === 'selected' && selectedFund;
+        const seriesForRisk = isSelectedScope
+          ? getSeriesValues(selectedFund).values
+          : buildFixedWeightCompositeSeries()?.values;
+        const risk = calcRiskMetricsFromSeries(seriesForRisk);
+        const ytdVal = isSelectedScope ? selectedFund.ytd : stats.weightedYtd;
+        const maxDdVal = risk.maxDd ?? (isSelectedScope ? null : state.maxDd);
+        const volVal = risk.vol ?? (isSelectedScope ? null : state.vol);
+        const scopeName = isSelectedScope ? selectedFund.shortName : 'PF全体';
+
+        document.getElementById('riskScopeLabel').textContent = `リスク指標対象: ${scopeName}（${state.rangeKey}）`;
+        document.getElementById('kpiYtdLabel').textContent = isSelectedScope ? '銘柄 YTD' : '加重 YTD';
+        document.getElementById('kpiYtdSub').textContent = isSelectedScope ? `${selectedFund.shortName}（累計）` : '確定銘柄の保有割合ベース';
+        document.getElementById('kpiMaxDdSub').textContent = `${scopeName}（${state.rangeKey}）ベース`;
+        document.getElementById('kpiVolSub').textContent = `${scopeName}（${state.rangeKey}）ベース`;
+
         const kpiYtd = document.getElementById('kpiWeightedYtd');
-        kpiYtd.textContent = fmtPct(stats.weightedYtd);
-        kpiYtd.className = `text-xl font-bold mt-1 tabular-nums ${deltaCls(stats.weightedYtd)}`;
-        document.getElementById('kpiMaxDd').textContent = fmtPct(state.maxDd);
-        document.getElementById('kpiVol').textContent = state.vol == null ? '—' : `${Number(state.vol).toFixed(1)}%`;
+        kpiYtd.textContent = fmtPct(ytdVal);
+        kpiYtd.className = `text-xl font-bold mt-1 tabular-nums ${deltaCls(ytdVal)}`;
+        document.getElementById('kpiMaxDd').textContent = maxDdVal == null ? '—' : fmtPct(maxDdVal);
+        document.getElementById('kpiVol').textContent = volVal == null ? '—' : `${Number(volVal).toFixed(1)}%`;
       }
 
       function renderTable(stats) {
@@ -963,10 +1013,20 @@
         renderTable(computeStats());
       }));
 
+      const setRiskScope = (scope) => {
+        state.riskScope = scope;
+        document.getElementById('riskScopePortfolioBtn').className = `px-2.5 py-1 rounded-md transition cursor-pointer ${scope === 'portfolio' ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`;
+        document.getElementById('riskScopeSelectedBtn').className = `px-2.5 py-1 rounded-md transition cursor-pointer ${scope === 'selected' ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`;
+        renderHeaderAndStats(computeStats());
+      };
+      document.getElementById('riskScopePortfolioBtn').addEventListener('click', () => setRiskScope('portfolio'));
+      document.getElementById('riskScopeSelectedBtn').addEventListener('click', () => setRiskScope('selected'));
+
       document.querySelectorAll('.range-btn').forEach((btn) => btn.addEventListener('click', () => {
         state.rangeKey = btn.dataset.range;
         document.querySelectorAll('.range-btn').forEach((b) => { b.className = `range-btn px-2.5 py-1 rounded-lg cursor-pointer ${b.dataset.range === state.rangeKey ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`; });
         renderChart();
+        renderHeaderAndStats(computeStats());
       }));
 
       renderAll();
