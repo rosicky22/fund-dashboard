@@ -2,7 +2,7 @@ name: Fetch Daily Dashboard Data
 
 on:
   schedule:
-    - cron: "0 23 * * *" # UTC 23:00 = JST 08:00
+    - cron: "30 22 * * *" # UTC 22:30 = JST 07:30
   workflow_dispatch:
 
 permissions:
