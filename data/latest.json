@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-22T23:10:35.985252+00:00",
-  "updated_at_jst": "2026-12-23T08:10:35.985252+09:00",
+  "generated_at_utc": "2026-12-22T23:15:50.215418+00:00",
+  "updated_at_jst": "2026-12-23T08:15:50.215418+09:00",
   "base_currency": "JPY",
   "fx": {
     "pair": "USD/JPY",
@@ -9,7 +9,7 @@
     "change_1d_pct": 0.04,
     "as_of": "2026-12-22",
     "source": "frankfurter",
-    "fetched_at_utc": "2026-12-22T23:12:28.764226+00:00",
+    "fetched_at_utc": "2026-12-22T23:16:22.860730+00:00",
     "stale": false
   },
   "run_meta": {
