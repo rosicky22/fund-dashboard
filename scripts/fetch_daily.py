@@ -69,7 +69,7 @@ DEFAULT_FX_MODES: dict[str, str] = {
     "EMAXIS_SLIM_EM": "proxy_usd",
 }
 
-# MUFG 公開JSON API を一次ソースとして使う銘柄（＋CSVで乖離検算・1W/YTD補完）
+# MUFG 公開JSON API を一次ソースとして使う銘柄（GitHub Actions 等で 403 が出る場合は USE_MUFG_API=0 で無効化）
 MUFG_PRIMARY_IDS: set[str] = {
     "EMAXIS_SLIM_ACWI_TR",
     "EMAXIS_NIKKEI_SEMI_TR",
@@ -77,6 +77,13 @@ MUFG_PRIMARY_IDS: set[str] = {
     "EMAXIS_SLIM_SP500",
     "EMAXIS_SLIM_EM",
 }
+
+USE_MUFG_API: bool = os.environ.get("USE_MUFG_API", "0").strip().lower() in (
+    "1",
+    "true",
+    "yes",
+    "on",
+)
 
 MUFG_API_URL_TEMPLATE = (
     "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/{code}"
@@ -387,7 +394,7 @@ def resolve_fund_record(
                 print(f"[WARN] {msg}")
 
     mufg_record: dict[str, Any] | None = None
-    if inst_id in MUFG_PRIMARY_IDS:
+    if USE_MUFG_API and inst_id in MUFG_PRIMARY_IDS:
         try:
             mufg_record = fetch_mufg_record(inst_id)
         except (
