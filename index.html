@@ -1,3 +1,14 @@
+
+
+
+
+とましゅろしつき
+
+
+index_slim_checker_6
+
+エクスポート
+
 <!DOCTYPE html>
 <html lang="ja" class="dark">
 <head>
@@ -598,7 +609,7 @@
           kpi('加重 YTD', fmtPct(stats.weightedYtd), deltaCls(stats.weightedYtd)) +
           contribCard('最大プラス寄与', stats.maxPos, 'text-emerald-400') +
           contribCard('最大マイナス寄与', stats.maxNeg, 'text-rose-400') +
-          kpi('為替寄与 (1D)', fmtPct(stats.weightedFx1d), 'text-sky-300');
+          kpi('為替寄与 (1D)', fmtPct(stats.weightedFx1d, 2), 'text-sky-300');
 
         const selectedFund = state.funds.find((x) => x.id === state.selectedId) || state.funds[0];
         const isSelectedScope = state.riskScope === 'selected' && selectedFund;
