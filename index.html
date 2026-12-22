@@ -329,6 +329,18 @@
             <div id="themeLegend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300"></div>
           </div>
 
+          <!-- 年初来 日次順位（最新営業日） -->
+          <div id="ytdRankBox" class="pt-3 border-t border-surface-800">
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-surface-950/85 border border-surface-800 px-3 py-2 text-[11px]">
+              <div class="min-w-0">
+                <span class="text-slate-400">年初来 日次順位</span>
+                <span id="ytdRankDate" class="font-mono text-slate-500 ml-1.5">—</span>
+                <div id="ytdRankDetail" class="font-mono text-slate-200 font-semibold mt-0.5 truncate">履歴データ待ち</div>
+              </div>
+              <span id="ytdRankBadge" class="px-2 py-0.5 rounded-full font-mono text-[10px] border border-surface-700 text-slate-300 shrink-0">—</span>
+            </div>
+          </div>
+
           <!-- 荒れた日 ワースト3 / ベスト3 -->
           <div class="pt-3 border-t border-surface-800 grid grid-cols-1 gap-3">
             <div class="space-y-1.5">
@@ -862,6 +874,65 @@
         return { worst, best };
       }
 
+      function computeYtdRank(funds, historySeries) {
+        const active = funds.filter((f) => !f.watchlistOnly && Number(f.weight) > 0);
+        const totalW = active.reduce((s, f) => s + Number(f.weight), 0);
+        if (!active.length || totalW <= 0 || !historySeries) return null;
+
+        const retMaps = new Map();
+        const dateSet = new Set();
+        for (const f of active) {
+          const pts = getSeriesPoints(historySeries[f.id]);
+          const map = new Map();
+          for (let i = 1; i < pts.length; i++) {
+            const r = (pts[i].v / pts[i - 1].v) - 1;
+            if (Number.isFinite(r)) {
+              map.set(pts[i].d, r);
+              dateSet.add(pts[i].d);
+            }
+          }
+          retMaps.set(f.id, map);
+        }
+
+        const allDates = Array.from(dateSet).sort();
+        const daily = [];
+        for (const d of allDates) {
+          let pfRet = 0;
+          let usedW = 0;
+          for (const f of active) {
+            const r = retMaps.get(f.id)?.get(d);
+            if (r == null) continue;
+            const w = Number(f.weight) / totalW;
+            pfRet += w * r;
+            usedW += w;
+          }
+          if (usedW >= 0.5) daily.push({ date: d, pfRet });
+        }
+        if (!daily.length) return null;
+
+        const latestYear = String(daily.at(-1).date).slice(0, 4);
+        const ytdRows = daily.filter((row) => String(row.date).startsWith(`${latestYear}-`));
+        if (!ytdRows.length) return null;
+
+        const latest = ytdRows.at(-1);
+        const n = ytdRows.length;
+        // 高い方から何番目か（同値以上カウント）
+        const rankFromTop = ytdRows.filter((r) => r.pfRet >= latest.pfRet).length;
+        // 低い方から何番目か（同値以下カウント）
+        const rankFromBottom = ytdRows.filter((r) => r.pfRet <= latest.pfRet).length;
+        const topPct = (rankFromTop / n) * 100;
+
+        return {
+          date: latest.date.slice(5).replace('-', '/'),
+          pfPct: latest.pfRet * 100,
+          count: n,
+          rankFromTop,
+          rankFromBottom,
+          topPct,
+          year: latestYear,
+        };
+      }
+
       function renderDiversificationChecker() {
         const active = state.funds.filter((f) => !f.watchlistOnly && Number(f.weight) > 0);
         const totalW = active.reduce((s, f) => s + Number(f.weight), 0);
@@ -909,6 +980,27 @@
         };
         renderRows('worstDaysList', worst, true);
         renderRows('bestDaysList', best, false);
+
+        const rank = computeYtdRank(state.funds, state.historySeries);
+        const dateEl = document.getElementById('ytdRankDate');
+        const detailEl = document.getElementById('ytdRankDetail');
+        const badgeEl = document.getElementById('ytdRankBadge');
+        if (dateEl && detailEl && badgeEl) {
+          if (!rank) {
+            dateEl.textContent = '—';
+            detailEl.textContent = '履歴データ不足';
+            badgeEl.textContent = '—';
+            badgeEl.className = 'px-2 py-0.5 rounded-full font-mono text-[10px] border border-surface-700 text-slate-400 shrink-0';
+          } else {
+            dateEl.textContent = `(${rank.date} / ${rank.pfPct >= 0 ? '+' : ''}${rank.pfPct.toFixed(2)}%)`;
+            detailEl.textContent = `${rank.rankFromTop}位 / ${rank.count}日`;
+            const isTop = rank.pfPct >= 0;
+            badgeEl.textContent = `上位 ${rank.topPct.toFixed(1)}%`;
+            badgeEl.className = isTop
+              ? 'px-2 py-0.5 rounded-full font-mono text-[10px] border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 shrink-0'
+              : 'px-2 py-0.5 rounded-full font-mono text-[10px] border border-rose-500/40 bg-rose-500/15 text-rose-300 shrink-0';
+          }
+        }
       }
 
       function renderAll() {
