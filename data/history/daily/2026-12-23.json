@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-22T23:15:50.215418+00:00",
-  "updated_at_jst": "2026-12-23T08:15:50.215418+09:00",
+  "generated_at_utc": "2026-12-22T23:18:15.118275+00:00",
+  "updated_at_jst": "2026-12-23T08:18:15.118275+09:00",
   "base_currency": "JPY",
   "fx": {
     "pair": "USD/JPY",
@@ -9,25 +9,23 @@
     "change_1d_pct": 0.04,
     "as_of": "2026-12-22",
     "source": "frankfurter",
-    "fetched_at_utc": "2026-12-22T23:16:22.860730+00:00",
+    "fetched_at_utc": "2026-12-22T23:19:05.791671+00:00",
     "stale": false
   },
   "run_meta": {
-    "run_status": "warn",
-    "gemini_status": "fallback",
+    "run_status": "ok",
+    "gemini_status": "ok",
     "resolved_count": 15,
     "total_count": 15,
     "missing_ids": [],
     "fx_source": "frankfurter",
     "fx_stale": false,
-    "warnings": [
-      "Gemini batch failed, fallback to rule-based: HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-    ],
+    "warnings": [],
     "errors": []
   },
   "ai_summary": {
-    "entertain": "前日の加重1Dは+0.25%。ｅＭＡＸＩＳ Ｓｌｉｍ 全世が牽引し、ｅＭＡＸＩＳ 日経半導体株イが重しに。",
-    "cool": "前日総評: 加重1D +0.25%。最大寄与はEMAXIS_SLIM_ACWI_TR、最大負寄与はEMAXIS_NIKKEI_SEMI_TR。"
+    "entertain": "半導体関連が1週間で二桁上昇を記録する一方、1日ではマイナス転換も混在して期間ねじれが激しい展開です。本体の中核であるオルカンや日本株高配当をよそに、米国メガ10やFANG+が力強いモメンタムを維持しています。",
+    "cool": "ポートフォリオ全体で半導体関連の短期的な騰落率の乖離が目立つ。本体の日本株・世界株に対し、代替候補群であるS&P500やTOPIXは安定したリターンを示しており、特に日経半導体のYTD31.84%とニッセイSOXの45.07%の高さが際立っている。"
   },
   "instruments": {
     "NOMURA_GLOBAL_SEMI_TR": {
@@ -45,7 +43,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "短期は一服も週次トレンドは優位"
+      "mood_comment": "1週間の急伸と1日の小幅上昇で勢いに変化"
     },
     "EMAXIS_NIKKEI_SEMI_TR": {
       "id": "EMAXIS_NIKKEI_SEMI_TR",
@@ -62,7 +60,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "売り優勢"
+      "mood_comment": "1日マイナスだが1ヶ月・YTDは高水準"
     },
     "NISSAY_SOX_TR": {
       "id": "NISSAY_SOX_TR",
@@ -79,7 +77,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "短期は一服も週次トレンドは優位"
+      "mood_comment": "1週間の高騰に対し1日下落で短期のねじれ大"
     },
     "BIGDATA_EM_SMALL_TR": {
       "id": "BIGDATA_EM_SMALL_TR",
@@ -96,7 +94,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "買い優勢"
+      "mood_comment": "期間リターンは安定も他セクターに比べ地味"
     },
     "IFREE_FANG_PLUS_TR": {
       "id": "IFREE_FANG_PLUS_TR",
@@ -113,7 +111,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "買い優勢"
+      "mood_comment": "全期間でプラス維持し強力なモメンタムを発揮"
     },
     "NZAM_BETA_SP500_TR": {
       "id": "NZAM_BETA_SP500_TR",
@@ -130,7 +128,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "買い優勢"
+      "mood_comment": "本体の米国株代替として手堅いパフォーマンス"
     },
     "NISSAY_US_MEGA10_TR": {
       "id": "NISSAY_US_MEGA10_TR",
@@ -147,7 +145,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "買い優勢"
+      "mood_comment": "1ヶ月・1週間と足元でしっかりとした強さ"
     },
     "ONE_JP_DIV_SELECT_TR": {
       "id": "ONE_JP_DIV_SELECT_TR",
@@ -164,7 +162,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "買い優勢"
+      "mood_comment": "本体の主力として1ヶ月・YTDで堅実な推移"
     },
     "SMT_JP_DIV_ARISTOCRATS_TR": {
       "id": "SMT_JP_DIV_ARISTOCRATS_TR",
@@ -181,7 +179,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "買い優勢"
+      "mood_comment": "配当選別より高配当厳選の方が短期で優勢"
     },
     "RAKUTEN_VTI_TR": {
       "id": "RAKUTEN_VTI_TR",
@@ -198,7 +196,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "買い優勢"
+      "mood_comment": "オルカン等と並び中長期の安定感を形作る"
     },
     "EMAXIS_SLIM_ACWI_TR": {
       "id": "EMAXIS_SLIM_ACWI_TR",
@@ -215,7 +213,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "買い優勢"
+      "mood_comment": "20%の主力として全期間でブレない安定感"
     },
     "NISSAY_NIKKEI_NL": {
       "id": "NISSAY_NIKKEI_NL",
@@ -232,7 +230,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "本体の日経半導体等の強烈な比較対象"
     },
     "EMAXIS_SLIM_TOPIX": {
       "id": "EMAXIS_SLIM_TOPIX",
@@ -249,7 +247,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "国内の基軸として配当系ファンドと比較可能"
     },
     "EMAXIS_SLIM_SP500": {
       "id": "EMAXIS_SLIM_SP500",
@@ -266,7 +264,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "米国株の基準として他インデックスの試金石"
     },
     "EMAXIS_SLIM_EM": {
       "id": "EMAXIS_SLIM_EM",
@@ -283,7 +281,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.04,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "新興国枠として小型株ファンドとの対比に最適"
     }
   }
 }
