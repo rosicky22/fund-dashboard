@@ -640,7 +640,7 @@
           const missing = isMissing(f), watch = isWatch(f), pt = stats.contribMap.get(f.id);
           const mood = f.mood || (missing ? 'データ未取得' : '—');
           const fxSub = !missing && state.showFxBreakdown
-            ? (f.fxMode !== 'none' && f.fx1d != null ? `<div class="text-[10px] text-sky-300/90 font-mono mt-0.5">為替${fmtPct(f.fx1d)}</div>` : '<div class="text-[10px] text-slate-500 mt-0.5">FX対象外</div>')
+            ? (f.fxMode !== 'none' && f.fx1d != null ? `<div class="text-[10px] text-sky-300/90 font-mono mt-0.5">為替${fmtPct(f.fx1d, 2)}</div>` : '<div class="text-[10px] text-slate-500 mt-0.5">FX対象外</div>')
             : '';
           return `
             <tr data-id="${f.id}" class="fund-row transition cursor-pointer ${f.id === state.selectedId ? 'bg-indigo-500/12' : watch ? 'bg-surface-950/40 hover:bg-surface-850/60' : 'hover:bg-surface-850/70'}">
