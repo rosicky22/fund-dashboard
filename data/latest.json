@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-26T22:59:24.433875+00:00",
-  "updated_at_jst": "2026-12-27T07:59:24.433875+09:00",
+  "generated_at_utc": "2026-12-27T23:02:17.753958+00:00",
+  "updated_at_jst": "2026-12-28T08:02:17.753958+09:00",
   "base_currency": "JPY",
   "fx": {
     "pair": "USD/JPY",
@@ -9,25 +9,30 @@
     "change_1d_pct": 0.12,
     "as_of": "2026-12-24",
     "source": "frankfurter",
-    "fetched_at_utc": "2026-12-26T23:00:13.658297+00:00",
+    "fetched_at_utc": "2026-12-27T23:04:08.496900+00:00",
     "stale": false
   },
   "run_meta": {
     "run_status": "warn",
     "gemini_status": "fallback",
-    "resolved_count": 15,
+    "resolved_count": 13,
     "total_count": 15,
-    "missing_ids": [],
+    "missing_ids": [
+      "SMT_JP_DIV_ARISTOCRATS_TR",
+      "EMAXIS_SLIM_EM"
+    ],
     "fx_source": "frankfurter",
     "fx_stale": false,
     "warnings": [
+      "CSV failed for SMT_JP_DIV_ARISTOCRATS_TR (64316168): <urlopen error timed out>",
+      "CSV failed for EMAXIS_SLIM_EM (0331C177): <urlopen error timed out>",
       "Gemini batch failed, fallback to rule-based: HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     ],
     "errors": []
   },
   "ai_summary": {
-    "entertain": "前日の加重1Dは+0.12%。ｅＭＡＸＩＳ Ｓｌｉｍ 全世が牽引し、ｅＭＡＸＩＳ 日経半導体株イが重しに。",
-    "cool": "前日総評: 加重1D +0.12%。最大寄与はEMAXIS_SLIM_ACWI_TR、最大負寄与はEMAXIS_NIKKEI_SEMI_TR。"
+    "entertain": "前日の加重1Dは+0.10%。ｅＭＡＸＩＳ Ｓｌｉｍ 全世が牽引し、ｅＭＡＸＩＳ 日経半導体株イが重しに。",
+    "cool": "前日総評: 加重1D +0.10%。最大寄与はEMAXIS_SLIM_ACWI_TR、最大負寄与はEMAXIS_NIKKEI_SEMI_TR。"
   },
   "instruments": {
     "NOMURA_GLOBAL_SEMI_TR": {
@@ -172,16 +177,16 @@
       "weight_pct": 5,
       "watchlist_only": false,
       "fx_mode": "none",
-      "base_date": "2026-12-25",
-      "nav_jpy": 38816.0,
-      "return_1d_pct": 0.26,
-      "return_1w_pct": 1.9,
-      "return_1m_pct": 2.63,
-      "return_ytd_pct": 12.22,
-      "source": "wealthadvisor_csv",
-      "status": "ok",
+      "base_date": null,
+      "nav_jpy": null,
+      "return_1d_pct": null,
+      "return_1w_pct": null,
+      "return_1m_pct": null,
+      "return_ytd_pct": null,
+      "source": null,
+      "status": "missing",
       "fx_impact_pct": 0.0,
-      "mood_comment": "買い優勢"
+      "mood_comment": "基準価額未取得（計算除外・参照要確認）"
     },
     "RAKUTEN_VTI_TR": {
       "id": "RAKUTEN_VTI_TR",
@@ -274,16 +279,16 @@
       "weight_pct": 0,
       "watchlist_only": true,
       "fx_mode": "proxy_usd",
-      "base_date": "2026-12-25",
-      "nav_jpy": 24159.0,
-      "return_1d_pct": 0.89,
-      "return_1w_pct": 1.14,
-      "return_1m_pct": 4.89,
-      "return_ytd_pct": 10.13,
-      "source": "wealthadvisor_csv",
-      "status": "ok",
+      "base_date": null,
+      "nav_jpy": null,
+      "return_1d_pct": null,
+      "return_1w_pct": null,
+      "return_1m_pct": null,
+      "return_ytd_pct": null,
+      "source": null,
+      "status": "missing",
       "fx_impact_pct": 0.12,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "基準価額未取得（計算除外・参照要確認）"
     }
   }
 }
