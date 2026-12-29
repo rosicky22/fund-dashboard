@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-29T23:02:22.582505+00:00",
-  "updated_at_jst": "2026-12-30T08:02:22.582505+09:00",
+  "generated_at_utc": "2026-12-29T23:24:36.907406+00:00",
+  "updated_at_jst": "2026-12-30T08:24:36.907406+09:00",
   "base_currency": "JPY",
   "fx": {
     "pair": "USD/JPY",
@@ -9,25 +9,23 @@
     "change_1d_pct": 0.14,
     "as_of": "2026-12-29",
     "source": "frankfurter",
-    "fetched_at_utc": "2026-12-29T23:03:32.800013+00:00",
+    "fetched_at_utc": "2026-12-29T23:25:48.116004+00:00",
     "stale": false
   },
   "run_meta": {
-    "run_status": "warn",
-    "gemini_status": "fallback",
+    "run_status": "ok",
+    "gemini_status": "ok",
     "resolved_count": 15,
     "total_count": 15,
     "missing_ids": [],
     "fx_source": "frankfurter",
     "fx_stale": false,
-    "warnings": [
-      "Gemini batch failed, fallback to rule-based: HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-    ],
+    "warnings": [],
     "errors": []
   },
   "ai_summary": {
-    "entertain": "前日の加重1Dは+0.83%。Ｏｎｅ高配当利回り厳選ジャパが牽引し、ビッグデータ新興国小型株ファが重しに。",
-    "cool": "前日総評: 加重1D +0.83%。最大寄与はONE_JP_DIV_SELECT_TR、最大負寄与はBIGDATA_EM_SMALL_TR。"
+    "entertain": "半導体関連の凄まじいねじれ具合を見よ！野村世界は1日小幅プラスなのに1週はマイナス、ニッセイSOXも1ヶ月の爆発力から1週は深い押し目と、ジェットコースターのような値動きがポートフォリオを熱く刺激するぜ！一方のオルカンは安定の低空飛行で全体をしっかり支える！",
+    "cool": "主要ポートフォリオではニッセイSOXの1M(9.22%)と1W(-2.30%)に顕著な短期調整のねじれが発生。オルカン(重み20%)の安定的なYTD(11.98%)に対し、セクターや高配当ジャパンが異なるリターン軌道を描きリスク分散に寄与。代替・比較候補群においても日経平均系がTOPIXを凌駕するYTDを示し、各資産の役割分担が鮮明。"
   },
   "instruments": {
     "NOMURA_GLOBAL_SEMI_TR": {
@@ -45,7 +43,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "買い優勢"
+      "mood_comment": "1Dプラスも1Wは-2.28%と短期のねじれが鮮明。"
     },
     "EMAXIS_NIKKEI_SEMI_TR": {
       "id": "EMAXIS_NIKKEI_SEMI_TR",
@@ -62,7 +60,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "月次マイナス圏からの戻し局面"
+      "mood_comment": "1Mの-2.2%から1Dは+2.52%へ急反発、YTDは30%超。"
     },
     "NISSAY_SOX_TR": {
       "id": "NISSAY_SOX_TR",
@@ -79,7 +77,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "買い優勢"
+      "mood_comment": "1M +9.22%に対し1Wは-2.30%と大きな一時調整。"
     },
     "BIGDATA_EM_SMALL_TR": {
       "id": "BIGDATA_EM_SMALL_TR",
@@ -96,7 +94,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "売り優勢"
+      "mood_comment": "1Mプラスも1W微減。本体の他資産と異なる値動き。"
     },
     "IFREE_FANG_PLUS_TR": {
       "id": "IFREE_FANG_PLUS_TR",
@@ -113,7 +111,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "売り優勢"
+      "mood_comment": "1D横ばい圏から1M +10.50%へと勢いを持続。"
     },
     "NZAM_BETA_SP500_TR": {
       "id": "NZAM_BETA_SP500_TR",
@@ -130,7 +128,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "買い優勢"
+      "mood_comment": "1W +1.65%と堅調、米株の標準的な役割を遂行。"
     },
     "NISSAY_US_MEGA10_TR": {
       "id": "NISSAY_US_MEGA10_TR",
@@ -147,7 +145,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "買い優勢"
+      "mood_comment": "1M +8.52%の好調さから1Wもプラスを維持する。"
     },
     "ONE_JP_DIV_SELECT_TR": {
       "id": "ONE_JP_DIV_SELECT_TR",
@@ -164,7 +162,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "買い優勢"
+      "mood_comment": "重み20%でYTD 17.15%、日本株の主力として好調。"
     },
     "SMT_JP_DIV_ARISTOCRATS_TR": {
       "id": "SMT_JP_DIV_ARISTOCRATS_TR",
@@ -181,7 +179,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "買い優勢"
+      "mood_comment": "高配当枠として1W +1.65%と着実に加点。"
     },
     "RAKUTEN_VTI_TR": {
       "id": "RAKUTEN_VTI_TR",
@@ -198,7 +196,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "買い優勢"
+      "mood_comment": "全米全体を捉えS&P500系とほぼ同等の推移。"
     },
     "EMAXIS_SLIM_ACWI_TR": {
       "id": "EMAXIS_SLIM_ACWI_TR",
@@ -215,7 +213,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "買い優勢"
+      "mood_comment": "軸となる20%配分。1M +3.27%で全体を安定化。"
     },
     "NISSAY_NIKKEI_NL": {
       "id": "NISSAY_NIKKEI_NL",
@@ -232,7 +230,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "本体の日系セクターの強力な代替・比較候補。"
     },
     "EMAXIS_SLIM_TOPIX": {
       "id": "EMAXIS_SLIM_TOPIX",
@@ -249,7 +247,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "日本株全体のベースラインとして有効な比較対象。"
     },
     "EMAXIS_SLIM_SP500": {
       "id": "EMAXIS_SLIM_SP500",
@@ -266,7 +264,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "米国の主要インデックス比較として機能。"
     },
     "EMAXIS_SLIM_EM": {
       "id": "EMAXIS_SLIM_EM",
@@ -283,7 +281,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.14,
-      "mood_comment": "本体との乖離・代替候補として確認"
+      "mood_comment": "新興国全体の動向を示す代替比較の基準。"
     }
   }
 }
