@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-30T23:07:16.248244+00:00",
-  "updated_at_jst": "2026-12-31T08:07:16.248244+09:00",
+  "generated_at_utc": "2026-12-31T23:06:13.807632+00:00",
+  "updated_at_jst": "2027-01-01T08:06:13.807632+09:00",
   "base_currency": "JPY",
   "fx": {
     "pair": "USD/JPY",
-    "rate": 162.53,
-    "usd_jpy": 162.53,
-    "change_1d_pct": -0.16,
-    "as_of": "2026-12-30",
+    "rate": 162.6,
+    "usd_jpy": 162.6,
+    "change_1d_pct": 0.04,
+    "as_of": "2026-12-31",
     "source": "frankfurter",
-    "fetched_at_utc": "2026-12-30T23:08:27.389999+00:00",
+    "fetched_at_utc": "2026-12-31T23:07:23.227638+00:00",
     "stale": false
   },
   "run_meta": {
@@ -24,8 +24,8 @@
     "errors": []
   },
   "ai_summary": {
-    "entertain": "半導体や米国株は1D下落と1M上昇のねじれが激熱！オルカンや高配当を本体に据えつつ、代替候補のインデックスも光るポートフォリオです！",
-    "cool": "主要な半導体・米国グロース株では1Dの下落に対して1M・YTDが堅調という期間ねじれが確認できます。オルカンや日本高配当を本体の軸とし、代替候補となる各インデックスと比較しながらバランスの取れた運用が行われています。"
+    "entertain": "半導体関連や米国グロース株で1日～1ヶ月・YTDの期間ねじれが激しく交錯！本体のオルカンや高配当ジャパンが堅実なウェイトで全体のバランスを保つ中、代替候補たちのダイナミックな値動きがポートフォリオに刺激を与えているぜ！",
+    "cool": "各資産の期間別リターンを確認すると、直近1日の下落と1ヶ月・YTDのプラスとの間に明確なねじれが生じています。本体のオルカン（20%）や高配当ジャパン（20%）を主軸としつつ、半導体や代替候補のボラティリティを活用したポートフォリオ管理が求められます。"
   },
   "instruments": {
     "NOMURA_GLOBAL_SEMI_TR": {
@@ -42,8 +42,8 @@
       "return_ytd_pct": 3.17,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1Dの下落に対し1Mがプラスのねじれ。世界半導体株の本体を支える代替候補。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "1DマイナスだがYTDはプラスでねじれ中"
     },
     "EMAXIS_NIKKEI_SEMI_TR": {
       "id": "EMAXIS_NIKKEI_SEMI_TR",
@@ -60,7 +60,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "1MマイナスからYTD30.8%へ急回復。日経半導体の強力な選択肢。"
+      "mood_comment": "1MマイナスもYTD30.8%と圧倒的"
     },
     "NISSAY_SOX_TR": {
       "id": "NISSAY_SOX_TR",
@@ -76,8 +76,8 @@
       "return_ytd_pct": 39.04,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1Dの大きめな下げとYTD39.04%の強さが交錯する米国半導体。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "1D失速もYTDは39.04%でトップ水準"
     },
     "BIGDATA_EM_SMALL_TR": {
       "id": "BIGDATA_EM_SMALL_TR",
@@ -93,8 +93,8 @@
       "return_ytd_pct": 5.41,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1D・1W・1M・YTD全てプラスで安定。新興国小型の分散効果。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "各期間すべてプラスで着実な小回り"
     },
     "IFREE_FANG_PLUS_TR": {
       "id": "IFREE_FANG_PLUS_TR",
@@ -110,8 +110,8 @@
       "return_ytd_pct": 14.55,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1Dの逆風を1Mの7.55%上昇で圧倒する強力なグロース枠。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "1D下落だが1Mは7.55%と高パフォーマンス"
     },
     "NZAM_BETA_SP500_TR": {
       "id": "NZAM_BETA_SP500_TR",
@@ -127,8 +127,8 @@
       "return_ytd_pct": 12.2,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1D微減を1W・1Mがカバー。S&P500の堅実な代替候補。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "1W1.75%と好調でS&P500の標準的役割"
     },
     "NISSAY_US_MEGA10_TR": {
       "id": "NISSAY_US_MEGA10_TR",
@@ -144,8 +144,8 @@
       "return_ytd_pct": 9.01,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1D下落だが1Mは5.75%高。メガ10の強いモメンタム。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "1D軟調だが1Mは5.75%の伸びを確保"
     },
     "ONE_JP_DIV_SELECT_TR": {
       "id": "ONE_JP_DIV_SELECT_TR",
@@ -162,7 +162,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "高配当の本体として1W・1M・YTDすべて順調に推移。"
+      "mood_comment": "20%の主力として1W・1M・YTD全て堅調"
     },
     "SMT_JP_DIV_ARISTOCRATS_TR": {
       "id": "SMT_JP_DIV_ARISTOCRATS_TR",
@@ -179,7 +179,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "配当貴族として日本株の高配当本体を補完する安定感。"
+      "mood_comment": "日本株配当枠として1W・1M共に安定の推移"
     },
     "RAKUTEN_VTI_TR": {
       "id": "RAKUTEN_VTI_TR",
@@ -195,8 +195,8 @@
       "return_ytd_pct": 12.5,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "全米株式の王道。本体の米国・全世界と並ぶ比較基準。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "全米型として本体や他米国株と概ね同調"
     },
     "EMAXIS_SLIM_ACWI_TR": {
       "id": "EMAXIS_SLIM_ACWI_TR",
@@ -212,8 +212,8 @@
       "return_ytd_pct": 11.88,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "ポートフォリオの本体。1W・1M・YTD共に安定した積立の軸。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "20%の基軸として全期間で安定感を証明"
     },
     "NISSAY_NIKKEI_NL": {
       "id": "NISSAY_NIKKEI_NL",
@@ -230,7 +230,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "本体の日本株と比べYTD23.1%と優れたパフォーマンスの代替候補。"
+      "mood_comment": "国内主力候補としてYTD23.1%の好実績"
     },
     "EMAXIS_SLIM_TOPIX": {
       "id": "EMAXIS_SLIM_TOPIX",
@@ -247,7 +247,7 @@
       "source": "wealthadvisor_csv",
       "status": "ok",
       "fx_impact_pct": 0.0,
-      "mood_comment": "国内株式の本体に対する優れた比較対象・代替インデックス。"
+      "mood_comment": "TOPIX系代替候補として高配当枠を補完"
     },
     "EMAXIS_SLIM_SP500": {
       "id": "EMAXIS_SLIM_SP500",
@@ -263,8 +263,8 @@
       "return_ytd_pct": 12.41,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "米国株本体のベンチマークとして精度の高い比較先。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "米国インデックスの標準的な代替候補"
     },
     "EMAXIS_SLIM_EM": {
       "id": "EMAXIS_SLIM_EM",
@@ -280,8 +280,8 @@
       "return_ytd_pct": 10.82,
       "source": "wealthadvisor_csv",
       "status": "ok",
-      "fx_impact_pct": -0.16,
-      "mood_comment": "1Mマイナスから1D・1W・YTDでプラス転換する新興国の代替候補。"
+      "fx_impact_pct": 0.04,
+      "mood_comment": "1M逆行安だが1Dはプラスで新興国の特性発揮"
     }
   }
 }

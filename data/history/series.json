@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-31T08:07:16.248244+09:00",
+  "updated_at_jst": "2027-01-01T08:06:13.807632+09:00",
   "instruments": {
     "NOMURA_GLOBAL_SEMI_TR": {
       "dates": [
@@ -58941,6 +58941,11 @@
     {
       "as_of": "2026-12-30",
       "rate": 162.53,
+      "source": "frankfurter"
+    },
+    {
+      "as_of": "2026-12-31",
+      "rate": 162.6,
       "source": "frankfurter"
     }
   ]
